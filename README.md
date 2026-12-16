@@ -2,7 +2,7 @@
 
 **Selftopo Höhenprofil** is a Connect IQ watch face for the Garmin fēnix 7. It draws the day's Body Battery as a mountain profile, with time, date, sun, weather, altitude, vitals, steps and calories around it. Everything is read on the watch; the face works offline.
 
-Status: version 0.1.0 shows the time on black. The design is in [the spec](docs/superpowers/specs/2026-12-15-hoehenprofil-watch-face-design.md), the steps in [the plan](docs/superpowers/plans/2026-12-15-hoehenprofil-watch-face.md), and the target look in [the mock-up](docs/mockup/selftopo-watchface-mock.png).
+Status: version 0.2.0 has the tested rules for levels, battery segments, sun event and formats, and the colour palette; the face itself still shows the time on black. The design is in [the spec](docs/superpowers/specs/2026-12-15-hoehenprofil-watch-face-design.md), the steps in [the plan](docs/superpowers/plans/2026-12-15-hoehenprofil-watch-face.md), and the target look in [the mock-up](docs/mockup/selftopo-watchface-mock.png).
 
 The repository was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template). Its rules apply here: see the sections from "What the template enforces" on.
 
@@ -19,7 +19,7 @@ Builds, unit tests and the simulator run locally with **Connect IQ SDK 9.3.1** a
    openssl pkcs8 -topk8 -inform PEM -outform DER -in ~/.ciq/developer_key.pem -out ~/.ciq/developer_key.der -nocrypt
    ```
 
-3. Use the scripts. `CIQ_SDK` and `CIQ_KEY` override the SDK folder and the key.
+3. Use the scripts. `CIQ_SDK` and `CIQ_KEY` override the SDK folder and the key. Both build and tests compile with strict type checking (`-l 3`), as CI does.
 
 | Command              | What it does                                                                    |
 | -------------------- | ------------------------------------------------------------------------------- |

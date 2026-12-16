@@ -1,0 +1,113 @@
+import Toybox.Lang;
+
+// Pure rules of the face: levels, battery segments, the next sun event and formats.
+module Rules {
+    // Level of a 0–100 value. For Body Battery LEVEL_1 is the worst, for stress it is rest.
+    enum Level {
+        LEVEL_1,
+        LEVEL_2,
+        LEVEL_3,
+        LEVEL_4
+    }
+
+    const BATTERY_SEGMENTS = 36;
+    const BATTERY_CRITICAL_PERCENT = 10;
+    const DASH = "–";
+
+    // A value from 0 to 100, or null when it is missing or outside that range.
+    function sanitize(v as Number?) as Number? {
+        if (v == null || v < 0 || v > 100) {
+            return null;
+        }
+        return v;
+    }
+
+    // 0–25, 26–50, 51–75 and 76–100 become LEVEL_1 to LEVEL_4.
+    function levelOf(v as Number?) as Level? {
+        var value = sanitize(v);
+        if (value == null) {
+            return null;
+        }
+        if (value <= 25) {
+            return LEVEL_1;
+        }
+        if (value <= 50) {
+            return LEVEL_2;
+        }
+        if (value <= 75) {
+            return LEVEL_3;
+        }
+        return LEVEL_4;
+    }
+
+    // Very low, low, medium, high. Values below 5 count as very low.
+    function bodyBatteryLevel(v as Number?) as Level? {
+        return levelOf(v);
+    }
+
+    // Rest, low, medium, high.
+    function stressLevel(v as Number?) as Level? {
+        return levelOf(v);
+    }
+
+    // round(percent / 100 × 36), clamped to 0–36; no value lights nothing.
+    function litSegments(percent as Number?) as Number {
+        if (percent == null) {
+            return 0;
+        }
+        var p = percent < 0 ? 0 : (percent > 100 ? 100 : percent);
+        return (p * BATTERY_SEGMENTS + 50) / 100;
+    }
+
+    function batteryCritical(percent as Number?) as Boolean {
+        return percent != null && percent <= BATTERY_CRITICAL_PERCENT;
+    }
+
+    // The first of today's sunrise, today's sunset and tomorrow's sunrise that lies after now,
+    // as [epochSeconds, isSunrise], or null. All times are epoch seconds.
+    function nextSunEvent(now as Number, sunriseToday as Number?, sunsetToday as Number?, sunriseTomorrow as Number?) as Array? {
+        var candidates = [[sunriseToday, true], [sunsetToday, false], [sunriseTomorrow, true]];
+        for (var i = 0; i < candidates.size(); i++) {
+            var time = candidates[i][0];
+            if (time != null && (time as Number) > now) {
+                return [time, candidates[i][1]];
+            }
+        }
+        return null;
+    }
+
+    // HH:MM with two hour digits; the 12-hour setting maps 0 to 12 and 13–23 to 1–11.
+    function formatClock(hour as Number, minute as Number, is24h as Boolean) as String {
+        var h = hour;
+        if (!is24h) {
+            h = hour % 12;
+            if (h == 0) {
+                h = 12;
+            }
+        }
+        return h.format("%02d") + ":" + minute.format("%02d");
+    }
+
+    // Whole number with a separator every three digits, or a dash when missing.
+    function formatThousands(v as Number?, separator as String) as String {
+        if (v == null) {
+            return DASH;
+        }
+        var digits = (v < 0 ? -v : v).toString();
+        var result = "";
+        var count = 0;
+        for (var i = digits.length() - 1; i >= 0; i--) {
+            if (count > 0 && count % 3 == 0) {
+                result = separator + result;
+            }
+            result = digits.substring(i, i + 1) + result;
+            count++;
+        }
+        return v < 0 ? "-" + result : result;
+    }
+
+    // The value as text, or a dash when missing.
+    function dash(v as Number?) as String {
+        return v == null ? DASH : v.toString();
+    }
+}

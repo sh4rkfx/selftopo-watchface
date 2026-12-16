@@ -20,10 +20,10 @@ simulator() {
 
 case "${1:-}" in
   build)
-    "$SDK/bin/monkeyc" -f monkey.jungle -d "$DEVICE" -y "$KEY" -o bin/selftopo.prg -w
+    "$SDK/bin/monkeyc" -f monkey.jungle -d "$DEVICE" -y "$KEY" -o bin/selftopo.prg -w -l 3
     ;;
   test)
-    "$SDK/bin/monkeyc" -f monkey.jungle -d "$DEVICE" -y "$KEY" --unit-test -o bin/test.prg -w
+    "$SDK/bin/monkeyc" -f monkey.jungle -d "$DEVICE" -y "$KEY" --unit-test -o bin/test.prg -w -l 3
     simulator
     mkdir -p test-results
     # monkeydo exits non-zero even when every test passes; the summary line decides.

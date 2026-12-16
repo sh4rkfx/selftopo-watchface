@@ -4,6 +4,7 @@ import Toybox.WatchUi;
 
 // The watch face: on each update it reads one snapshot and hands it to the renderer.
 class FaceView extends WatchUi.WatchFace {
+    (:nodemo)
     private var _provider as DataProvider = new DataProvider();
     private var _renderer as Renderer = new Renderer();
 
@@ -16,7 +17,18 @@ class FaceView extends WatchUi.WatchFace {
         return hour.format("%02d") + ":" + minute.format("%02d");
     }
 
+    (:nodemo)
     function onUpdate(dc as Graphics.Dc) as Void {
+        _renderer.draw(dc, snapshot());
+    }
+
+    // Demo build only: the state "palette" shows the colour strip instead of the face.
+    (:demo)
+    function onUpdate(dc as Graphics.Dc) as Void {
+        if (DEMO_STATE.equals("palette")) {
+            PaletteStrip.draw(dc);
+            return;
+        }
         _renderer.draw(dc, snapshot());
     }
 

@@ -1,4 +1,7 @@
-# Used together with monkey.jungle by `scripts/ciq.sh demo <state>`: shows a fixed demo state
-# instead of the watch's values. bin/demo/State.mc is written by the script.
+# Demo build, used alone by `scripts/ciq.sh demo <state>`: shows a fixed demo state instead of
+# the watch's values. bin/demo/State.mc is written by the script. The demo has its own app id
+# and name, so it can sit on the watch next to the real face.
+project.manifest = demo/manifest.xml
 base.sourcePath = source;test;bin/demo
+base.resourcePath = resources;demo/resources
 base.excludeAnnotations = nodemo

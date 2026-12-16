@@ -63,7 +63,7 @@ acTest(
       process.argv = argv;
       write.mockRestore();
     }
-    expect(written.join("")).toContain("`acTest` helper");
+    expect(written.join("")).toContain("Run No Evil output parser");
     expect(written.join("")).not.toContain("## [");
   },
 );

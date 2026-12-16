@@ -1,0 +1,45 @@
+BUILD SUCCESSFUL
+------------------------------------------------------------------------------
+Executing test timeTextPadsHourAndMinute...
+PASS
+------------------------------------------------------------------------------
+Executing test smokeTestRuns...
+PASS
+------------------------------------------------------------------------------
+Executing test fixtureFails...
+DEBUG (08:08): about to fail
+
+Error: Unhandled Exception
+Exception: ASSERTION FAILED: two is not three
+Stack:
+  - API code 0x30000203
+  - API code 0x300001db
+  - fixtureFails() at /repo/test/TmpFixture.mc:6 0x100000ee
+  - evaluate_test_entries_0_to_5() at /repo/bin/gen/006-B3906-00/source/UnitTests.mcgen:59 0x100002f0
+  - runTest() at /repo/bin/gen/006-B3906-00/source/UnitTests.mcgen:78 0x10000388
+ERROR
+------------------------------------------------------------------------------
+Executing test fixtureReturnsFalse...
+FAIL
+------------------------------------------------------------------------------
+Executing test fixtureThrows...
+
+Error: Unhandled Exception
+Exception: boom
+Stack:
+  - fixtureThrows() at /repo/test/TmpFixture.mc:15 0x10000047
+  - evaluate_test_entries_0_to_5() at /repo/bin/gen/006-B3906-00/source/UnitTests.mcgen:63 0x10000326
+  - runTest() at /repo/bin/gen/006-B3906-00/source/UnitTests.mcgen:78 0x10000388
+ERROR
+
+==============================================================================
+RESULTS
+Test:                               Status:
+timeTextPadsHourAndMinute           PASS
+smokeTestRuns                       PASS
+fixtureFails                        ERROR
+fixtureReturnsFalse                 FAIL
+fixtureThrows                       ERROR
+Ran 5 tests
+
+FAILED (passed=2, failed=1, errors=2)

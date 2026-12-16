@@ -1,0 +1,32 @@
+import { readFileSync } from "node:fs";
+import { expect } from "vitest";
+import { parse } from "yaml";
+import { acTest } from "../testing/ac-test";
+
+interface Step {
+  name?: string;
+  run?: string;
+}
+interface Workflow {
+  jobs: Record<string, { steps: Step[] }>;
+}
+
+const ci = parse(
+  readFileSync(new URL("../../.github/workflows/ci.yml", import.meta.url), "utf8"),
+) as Workflow;
+
+acTest(
+  "#9-AC5",
+  {
+    given: "the CI workflow",
+    when: "it is read",
+    then: "the tests job runs the Monkey C unit tests on fenix7",
+  },
+  () => {
+    const runs = (ci.jobs.tests?.steps ?? []).map((step) => step.run ?? "");
+    const monkeyC = runs.find((run) => run.includes("ghcr.io/matco/connectiq-tester@sha256:"));
+    expect(monkeyC).toBeDefined();
+    expect(monkeyC).toMatch(/\bfenix7\b/);
+    expect(monkeyC).toContain("test-results/ciq.txt");
+  },
+);

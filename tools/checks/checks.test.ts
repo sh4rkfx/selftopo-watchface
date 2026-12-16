@@ -12,7 +12,7 @@ import {
   findUncovered,
   parseClosingIssues,
 } from "./traceability";
-import { checkVersion } from "./version";
+import { checkVersion, mainVersionOf } from "./version";
 
 const records = readVitestReport(
   fileURLToPath(new URL("../results/__fixtures__/vitest-report.json", import.meta.url)),
@@ -143,5 +143,18 @@ acTest(
     expect(checkBranchName("39-hero-with-greeting", [39])).toBeNull();
     expect(checkBranchName("feature/hero", [39])).toContain('"39-"');
     expect(checkBranchName("390-hero", [39])).toContain('"39-"');
+  },
+);
+
+acTest(
+  "#9-AC8",
+  {
+    given: "main still holds the template's package.json named project-template",
+    when: "the version check reads the version on main",
+    then: "it treats that version as 0.0.0",
+  },
+  () => {
+    expect(mainVersionOf('{ "name": "project-template", "version": "1.0.0" }')).toBe("0.0.0");
+    expect(mainVersionOf('{ "name": "selftopo-watchface", "version": "0.1.0" }')).toBe("0.1.0");
   },
 );

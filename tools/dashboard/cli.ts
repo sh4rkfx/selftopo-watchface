@@ -1,7 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { readVitestReport, summarize } from "../results/read-vitest-report";
+import { readAllRecords } from "../results/read-all";
+import { summarize } from "../results/read-vitest-report";
 import { MissingMetadataError } from "../results/types";
 import { renderDashboard } from "./render";
 
@@ -19,6 +20,7 @@ function defaultRepoUrl(): string {
 const { values } = parseArgs({
   options: {
     report: { type: "string", default: "test-results/vitest.json" },
+    ciq: { type: "string" },
     coverage: { type: "string", default: "coverage/coverage-summary.json" },
     out: { type: "string", default: "dashboard/index.html" },
     "repo-root": { type: "string", default: process.cwd() },
@@ -29,7 +31,7 @@ const { values } = parseArgs({
 });
 
 try {
-  const records = readVitestReport(values.report, values["repo-root"]);
+  const records = readAllRecords(values["repo-root"], values.report, values.ciq);
   const summary = summarize(records, values.coverage);
   const html = renderDashboard(records, summary, {
     repoUrl: values["repo-url"],

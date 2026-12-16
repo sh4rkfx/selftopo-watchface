@@ -81,7 +81,7 @@ All values in the mock-up are example data.
 
 | Group | Element | Shows | Position | Look |
 | --- | --- | --- | --- | --- |
-| Watch | Battery arc | 36 segments, lit share equals the battery percent | Arc of radius 121 around the centre, 7 thick, from 318° over the top to 42° | Lit segments light grey, unlit dark grey |
+| Watch | Battery arc | One continuous arc, filled from its start by the battery percent, the rest empty | Arc of radius 121 around the centre, 7 thick, from 318° over the top to 42° | Filled part light grey, empty part dark grey |
 | Watch | Battery label | Battery icon and percent | Centred, baseline y 32 | White digits |
 | Time | Date | Weekday in a pill, day of month, month | Centred on x 45, baselines y 58, 80 and 92 | Pill dark petrol with mint text, day white, month grey |
 | Time | Clock | Hours and minutes | Centred on x 130, baseline y 90 | Hours white. Minutes in four mint shades, lightest on top. Three black cuts at y 57, 68 and 79 slice all digits into layers |
@@ -176,7 +176,7 @@ At 00:00 the mountain starts empty. If the history does not reach back to midnig
 
 **Sun.** The sun element shows the next event among today's sunrise, today's sunset and tomorrow's sunrise, with the label "Aufgang" or "Untergang" and the matching icon. The daylight bar spans today's sunrise to today's sunset on the time axis. Without sun data the bar is left out.
 
-**Watch battery.** The number of lit segments is the percent divided by 100, times 36, rounded. The arc turns red at 10 percent or less (confirmed by Johannes on 15 Dec 2026).
+**Watch battery.** The filled part of the arc is the percent of its length, from its left end over the top (changed from 36 segments on 16 Dec 2026). The arc turns red at 10 percent or less (confirmed by Johannes on 15 Dec 2026).
 
 **Formats.**
 
@@ -196,7 +196,7 @@ The face is a Monkey C project for the Connect IQ SDK, split so that everything 
 | --- | --- | --- |
 | `FaceData` | One snapshot of all values per redraw. Any value can be null. | Serves as test input |
 | `DataProvider` | Reads the Toybox modules and the battery complication, guards every call with a capability check and null handling, and returns a `FaceData`. It is the only part that touches sensors. | Simulator and watch |
-| `Rules` | Pure functions: state from value, next sun event, lit battery segments, history bucketing, number and date formatting. | Unit tests |
+| `Rules` | Pure functions: state from value, next sun event, history bucketing, number and date formatting. | Unit tests |
 | `Layout` | Geometry for 260 × 260: element positions and the mapping from time and Body Battery to pixels. Pure. | Unit tests |
 | `Renderer` | Draws the five groups from a `FaceData` and the `Layout`, one method per group. | Simulator screenshots |
 | `FaceView` | The watch face class. On each update it asks the provider for data and hands it to the renderer. | Simulator and watch |
@@ -214,7 +214,7 @@ Version 1 is accepted when Johannes has worn it for a day and confirms that it r
 
 - State for Body Battery and stress at each threshold and on both sides of it.
 - Next sun event before sunrise, during the day, after sunset, and with missing sun data.
-- Lit battery segments at 0, 1, 50, 89 and 100 percent, and the red switch at 10 and 11 percent.
+- The filled part of the battery arc at 0, 25, 50 and 100 percent and without a value, and the red switch at 10 and 11 percent.
 - History bucketing with full data, null samples, gaps, no data, and data that starts after midnight.
 - Point count of one outline never above 50.
 - Mapping of time and Body Battery to pixels at the corners: 00:00, 24:00, 0 and 100.

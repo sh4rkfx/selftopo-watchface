@@ -1,0 +1,4 @@
+# Used together with monkey.jungle by `scripts/ciq.sh demo <state>`: shows a fixed demo state
+# instead of the watch's values. bin/demo/State.mc is written by the script.
+base.sourcePath = source;test;bin/demo
+base.excludeAnnotations = nodemo

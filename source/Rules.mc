@@ -162,4 +162,48 @@ module Rules {
     function sunTime(secondsSinceMidnight as Number?, midnight as Number) as Number? {
         return secondsSinceMidnight == null ? null : midnight + secondsSinceMidnight;
     }
+
+    // The seven weather icons of version 1.
+    enum WeatherIcon {
+        ICON_CLEAR,
+        ICON_PARTLY_CLOUDY,
+        ICON_CLOUDY,
+        ICON_RAIN,
+        ICON_SNOW,
+        ICON_THUNDERSTORM,
+        ICON_FOG
+    }
+
+    // Icon per Weather.CONDITION_* code 0–53, in code order.
+    const WEATHER_ICONS = [
+        ICON_CLEAR, ICON_PARTLY_CLOUDY, ICON_CLOUDY, ICON_RAIN, ICON_SNOW, // 0–4
+        ICON_CLOUDY, ICON_THUNDERSTORM, ICON_SNOW, ICON_FOG, ICON_FOG, // 5–9
+        ICON_SNOW, ICON_RAIN, ICON_THUNDERSTORM, ICON_RAIN, ICON_RAIN, // 10–14
+        ICON_RAIN, ICON_SNOW, ICON_SNOW, ICON_SNOW, ICON_SNOW, // 15–19
+        ICON_CLOUDY, ICON_SNOW, ICON_PARTLY_CLOUDY, ICON_CLEAR, ICON_RAIN, // 20–24
+        ICON_RAIN, ICON_RAIN, ICON_RAIN, ICON_THUNDERSTORM, ICON_FOG, // 25–29
+        ICON_FOG, ICON_RAIN, ICON_THUNDERSTORM, ICON_FOG, ICON_SNOW, // 30–34
+        ICON_FOG, ICON_THUNDERSTORM, ICON_FOG, ICON_FOG, ICON_FOG, // 35–39
+        ICON_CLEAR, ICON_THUNDERSTORM, ICON_THUNDERSTORM, ICON_SNOW, ICON_SNOW, // 40–44
+        ICON_RAIN, ICON_SNOW, ICON_SNOW, ICON_SNOW, ICON_RAIN, // 45–49
+        ICON_SNOW, ICON_SNOW, ICON_PARTLY_CLOUDY, ICON_CLOUDY // 50–53
+    ];
+
+    // Icon for a weather condition code; null or an unknown code gives no icon.
+    function weatherIcon(code as Number?) as Number? {
+        if (code == null || code < 0 || code >= WEATHER_ICONS.size()) {
+            return null;
+        }
+        return WEATHER_ICONS[code] as Number;
+    }
+
+    // Label of the next sun event.
+    function sunLabel(isSunrise as Boolean) as ResourceId {
+        return isSunrise ? Rez.Strings.Sunrise : Rez.Strings.Sunset;
+    }
+
+    // Thousands separator for the device language: "." for German, "," otherwise.
+    function thousandsSeparator(language as System.Language) as String {
+        return language == System.LANGUAGE_DEU ? "." : ",";
+    }
 }

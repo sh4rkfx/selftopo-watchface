@@ -69,4 +69,9 @@ module Palette {
         }
         return RED;
     }
+
+    // Colour of the lit battery segments: red at or below the critical percent.
+    function batteryLit(percent as Number?) as Number {
+        return Rules.batteryCritical(percent) ? RED : GREY_1;
+    }
 }

@@ -1,3 +1,5 @@
 <strings>
     <string id="AppName">Selftopo Höhenprofil</string>
+    <string id="Sunrise">Aufgang</string>
+    <string id="Sunset">Untergang</string>
 </strings>

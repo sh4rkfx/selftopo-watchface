@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [0.2.1] - 2026-12-16
+
+### Fixed
+
+- The CI step "Monkey C unit tests on fenix7" now fails when the Monkey C build or tests fail; before, `| tee` hid the exit code of the tester (#18).
+
 ## [0.2.0] - 2026-12-16
 
 ### Added

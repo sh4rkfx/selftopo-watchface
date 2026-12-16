@@ -6,6 +6,13 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [0.3.0] - 2026-12-16
+
+### Added
+
+- `History.bucket`: Body Battery samples since local midnight averaged into 48 half-hour buckets; null, out-of-range, pre-midnight and future samples are dropped (#17).
+- `Layout`: chart mapping (`timeToX`, `bbToY`), the mountain outline with at most 50 points, the now marker on the newest bucket, and the element positions from the spec's layout table (#17).
+
 ## [0.2.1] - 2026-12-16
 
 ### Fixed

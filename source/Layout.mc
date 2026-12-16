@@ -31,7 +31,6 @@ module Layout {
     const DATE_MONTH_Y = 98;
     const CLOCK_X = 130;
     const CLOCK_Y = 90;
-    const CUT_LINES = [57, 68, 79];
     const SUN_X = 215;
     const SUN_ICON_Y = 66;
     const SUN_TIME_Y = 86;
@@ -108,18 +107,8 @@ module Layout {
         return deg >= 360.0 ? deg - 360.0 : deg;
     }
 
-    // The clock digits span CLOCK_DIGIT_HEIGHT above the baseline. The minutes are drawn in four
-    // layers [yTop, yBottom, colour] that meet at the cut lines, lightest on top.
+    // The clock digits span CLOCK_DIGIT_HEIGHT above the baseline.
     const CLOCK_DIGIT_HEIGHT = 44;
-
-    function minuteLayers() as Array<Array> {
-        var edges = [CLOCK_Y - CLOCK_DIGIT_HEIGHT, CUT_LINES[0], CUT_LINES[1], CUT_LINES[2], CLOCK_Y];
-        var layers = [] as Array<Array>;
-        for (var i = 0; i < 4; i++) {
-            layers.add([edges[i], edges[i + 1], Palette.MINUTES[i]]);
-        }
-        return layers;
-    }
 
     // Upper edge of Body Battery band i (0 is the bottom band, 25 points each).
     function bandTop(index as Number) as Number {

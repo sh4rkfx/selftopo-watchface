@@ -9,8 +9,6 @@ import Toybox.WatchUi;
 class Renderer {
     private const CENTRE = 130;
     private const FONT_LABEL = Graphics.FONT_XTINY;
-    private const CLOCK_LEFT = 62;
-    private const CLOCK_RIGHT = 198;
     private const ICON = 14;
 
     private var _clock as Graphics.FontType;
@@ -73,7 +71,7 @@ class Renderer {
         text(dc, x + iconWidth + 4, baseline, _small, label, Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
-    // Date, clock with layered minutes and cuts, next sun event.
+    // Date, clock, next sun event.
     function drawTime(dc as Graphics.Dc, data as FaceData) as Void {
         drawDate(dc, data);
         drawClock(dc, data);
@@ -147,20 +145,10 @@ class Renderer {
         }
         var colonHalf = dc.getTextWidthInPixels(":", _clock) / 2 + 1;
         var x = Layout.CLOCK_X;
-        text(dc, x - colonHalf, Layout.CLOCK_Y, _clock, hours, Palette.WHITE, Graphics.TEXT_JUSTIFY_RIGHT);
-        var layers = Layout.minuteLayers();
-        for (var i = 0; i < layers.size(); i++) {
-            var layer = layers[i];
-            var top = layer[0] as Number;
-            dc.setClip(x - colonHalf, top, CLOCK_RIGHT - x + colonHalf + 1, (layer[1] as Number) - top);
-            text(dc, x, Layout.CLOCK_Y, _clock, ":", layer[2] as Number, Graphics.TEXT_JUSTIFY_CENTER);
-            text(dc, x + colonHalf, Layout.CLOCK_Y, _clock, minutes, layer[2] as Number, Graphics.TEXT_JUSTIFY_LEFT);
-        }
-        dc.clearClip();
-        ink(dc, Palette.BLACK);
-        for (var i = 0; i < Layout.CUT_LINES.size(); i++) {
-            dc.fillRectangle(CLOCK_LEFT, (Layout.CUT_LINES[i] as Number) - 1, CLOCK_RIGHT - CLOCK_LEFT, 2);
-        }
+        var colours = Palette.clockColours();
+        text(dc, x - colonHalf, Layout.CLOCK_Y, _clock, hours, colours[0], Graphics.TEXT_JUSTIFY_RIGHT);
+        text(dc, x, Layout.CLOCK_Y, _clock, ":", colours[1], Graphics.TEXT_JUSTIFY_CENTER);
+        text(dc, x + colonHalf, Layout.CLOCK_Y, _clock, minutes, colours[1], Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     private function drawSun(dc as Graphics.Dc, data as FaceData) as Void {

@@ -84,7 +84,7 @@ All values in the mock-up are example data.
 | Watch | Battery arc | One continuous arc, filled from its start by the battery percent, the rest empty | Arc of radius 121 around the centre, 7 thick, from 318° over the top to 42° | Filled part light grey, empty part dark grey |
 | Watch | Battery label | Battery icon (body 14 × 8 with terminal nub, filled by the percent) and percent | Centred, baseline y 40, at least 4 px above the clock digits | Icon light grey with its fill red at 10 % or less, percent white in 11 px digits |
 | Time | Date | Weekday in a pill, day of month, month | Centred on x 45, baselines y 64, 86 and 98 | Pill dark petrol with mint text, day white, month grey |
-| Time | Clock | Hours and minutes | Centred on x 130, baseline y 90 | Hours white. Minutes in four mint shades, lightest on top. Three black cuts at y 57, 68 and 79 slice all digits into layers |
+| Time | Clock | Hours and minutes | Centred on x 130, baseline y 90 | Hours white, minutes and colon in one solid mint tone; no cut lines (changed from four layered shades and three black cuts on 16 Dec 2026) |
 | Time | Sun | Icon, time of the next sunrise or sunset, label | Centred on x 215, icon ending at y 66, baselines y 86 and 98 | Icon terracotta, time white, label grey |
 | Outside | Weather | Condition icon, current temperature, today's low | Icon at x 74, baseline y 118 | Low temperature smaller and grey |
 | Outside | Altitude | Mountain icon, altitude with unit | Icon at x 140, baseline y 118; moves right to stay 6 px after wide temperatures | Unit smaller and grey |
@@ -103,7 +103,7 @@ All values in the mock-up are example data.
 | Role | Values |
 | --- | --- |
 | Text and greys | `#FFFFFF`, `#D1D1D1`, `#B3B3B3`, `#878787`, `#2C2C2C` |
-| Minutes, top to bottom | `#9FE1CB`, `#7DD5B8`, `#5DCAA5`, `#3FB48D` |
+| Minutes | `#5DCAA5` (one tone; the mock-up's four shades `#9FE1CB`, `#7DD5B8`, `#5DCAA5`, `#3FB48D` are no longer used) |
 | Weekday pill | `#22383C` with `#9FE1CB` text |
 | Sun, daylight, steps, calories | `#C97B4A` |
 | Heart | `#E24B4A` |
@@ -118,6 +118,7 @@ All values in the mock-up are example data.
 | Mountain bands, green level, top to bottom | `#AAFF00`, `#00FF00`, `#00AA00`, `#005500` |
 | Mountain bands, orange level, top to bottom | `#FFAA00`, `#FF5500`, `#AA5500`, `#550000` |
 | Mountain bands, red level, top to bottom | `#FF5555`, `#FF0000`, `#AA0000`, `#550000` |
+| Clock: hours, minutes and colon | `#FFFFFF`, `#00FFAA` |
 | Ridge line, bolt and Body Battery value per level (green, orange, red) | `#00FF00`, `#FFAA00`, `#FF0000` |
 | Time axis: night, daylight | `#555555`, `#FF5500` (brighter than the terracotta `#AA5500` of sun, steps and calories) |
 | Stress icon per level (rest, low, medium, high) | `#00AAFF`, `#FFFF00`, `#FFAA00`, `#FF0000` |

@@ -86,8 +86,10 @@ module Palette {
         0xD9534F => 0xFF5555, 0xA33B37 => 0xFF0000, 0x6E2624 => 0xAA0000, 0x401614 => 0x550000, // red bands
         0xC0DD97 => 0x00FF00, 0xF0B27A => 0xFFAA00, 0xF09A97 => 0xFF0000, // ridge and value per level
         0xC97B4A => 0xAA5500, // terracotta
-        0xE8C547 => 0xFFFF55, // stress yellow
-        0xE8873A => 0xFFAA00 // stress orange
+        0x3B8FD9 => 0x00AAFF, // stress blue
+        0xE8C547 => 0xFFFF00, // stress yellow
+        0xE8873A => 0xFFAA00, // stress orange
+        0xE24B4A => 0xFF0000 // stress red, heart, critical battery
     };
 
     function device(colour as Number) as Number {
@@ -112,5 +114,17 @@ module Palette {
             colours.addAll(sets[i] as Array<Number>);
         }
         return colours;
+    }
+
+    // Device colour of the bolt and the Body Battery number: the level's accent, grey without a value.
+    function bodyBatteryColour(value as Number?) as Number {
+        var level = Rules.bodyBatteryLevel(value);
+        return device(level == null ? GREY_3 : bodyBatteryAccent(level));
+    }
+
+    // Device colour of the stress icon: the stress level's colour, grey without a value.
+    function stressIconColour(value as Number?) as Number {
+        var level = Rules.stressLevel(value);
+        return device(level == null ? GREY_3 : stressColor(level));
     }
 }

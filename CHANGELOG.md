@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [0.6.3] - 2026-12-16
+
+### Fixed
+
+- The bolt, the Body Battery number and the stress icon show their level colours on the watch; the stress colours are saturated (blue `#00AAFF`, yellow `#FFFF00`, orange `#FFAA00`, red `#FF0000`) instead of pastels that looked white (#37).
+
 ## [0.6.2] - 2026-12-16
 
 ### Fixed

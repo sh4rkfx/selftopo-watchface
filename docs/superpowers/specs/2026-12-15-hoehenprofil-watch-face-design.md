@@ -119,6 +119,8 @@ All values in the mock-up are example data.
 | Mountain bands, orange level, top to bottom | `#FFAA00`, `#FF5500`, `#AA5500`, `#550000` |
 | Mountain bands, red level, top to bottom | `#FF5555`, `#FF0000`, `#AA0000`, `#550000` |
 | Ridge line, bolt and Body Battery value per level (green, orange, red) | `#00FF00`, `#FFAA00`, `#FF0000` |
+| Stress icon per level (rest, low, medium, high) | `#00AAFF`, `#FFFF00`, `#FFAA00`, `#FF0000` |
+| Bolt, Body Battery value and stress icon without a value | `#AAAAAA` |
 
 ## Data sources
 

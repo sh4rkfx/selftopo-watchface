@@ -51,8 +51,6 @@ module Layout {
     const VITALS_Y = [143, 165, 186];
 
     // Activity: steps and calories.
-    const STEPS_X = 74;
-    const CALORIES_X = 140;
     const ACTIVITY_Y = 233;
 
     // Seconds since midnight (0–86400) to an x position on the chart, truncated to whole pixels.
@@ -140,5 +138,20 @@ module Layout {
     function batteryFillWidth(percent as Number?) as Number {
         var p = percent == null ? 0 : (percent < 0 ? 0 : (percent > 100 ? 100 : percent));
         return (p * BATTERY_FILL_MAX + 50) / 100;
+    }
+
+    // Steps and calories as a pair centred on the face: [steps icon, steps text, calories icon,
+    // calories text] x positions for the given text widths. Icons are 14 px, 5 px from their text;
+    // ACTIVITY_GAP separates the two groups.
+    const ACTIVITY_ICON = 14;
+    const ACTIVITY_ICON_GAP = 5;
+    const ACTIVITY_GAP = 14;
+
+    function activityPlaces(stepsWidth as Number, caloriesWidth as Number) as Array<Number> {
+        var group = ACTIVITY_ICON + ACTIVITY_ICON_GAP;
+        var total = group + stepsWidth + ACTIVITY_GAP + group + caloriesWidth;
+        var x = 130 - total / 2;
+        var caloriesX = x + group + stepsWidth + ACTIVITY_GAP;
+        return [x, x + group, caloriesX, caloriesX + group];
     }
 }

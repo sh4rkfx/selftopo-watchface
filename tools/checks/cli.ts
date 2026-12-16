@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { fetchIssueBody, fetchProjectCount, fetchPullRequest, pullRequestNumber } from "./github";
 import { runCheck, UnknownCheckError } from "./run";
+import { mainVersionOf } from "./version";
 
 function mainVersion(): string {
   try {
@@ -8,7 +9,7 @@ function mainVersion(): string {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     });
-    return (JSON.parse(mainPackage) as { version: string }).version;
+    return mainVersionOf(mainPackage);
   } catch {
     return "0.0.0";
   }

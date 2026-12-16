@@ -35,3 +35,15 @@ acTest(
     expect(isIgnored("test-results/vitest.json")).toBe(true);
   },
 );
+
+acTest(
+  "#9-AC6",
+  {
+    given: "the repository ignore rules",
+    when: "a developer key developer_key.der is checked",
+    then: "git ignores it",
+  },
+  () => {
+    expect(isIgnored("developer_key.der")).toBe(true);
+  },
+);

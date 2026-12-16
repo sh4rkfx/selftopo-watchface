@@ -2,6 +2,10 @@
 
 Full texts: [Definition of Ready](docs/definition-of-ready.md), [Definition of Done](docs/definition-of-done.md), [GitHub conventions](docs/github-conventions.md).
 
+## Watch face builds
+
+Builds and Monkey C tests use Connect IQ SDK 9.3.1 and the `fenix7` device on the maintainer's Mac (`scripts/ciq.sh`). The developer key lives in `~/.ciq/` and is never committed. Anything that needs the maintainer's Garmin login or a check on the watch is asked for first.
+
 ## Language
 
 Everything that lives on GitHub, is code, or describes code is in English.
@@ -16,8 +20,8 @@ Everything that lives on GitHub, is code, or describes code is in English.
 
 ## Before closing (Definition of Done)
 
-- [ ] Every criterion has a test declared with `acTest` from `tools/testing/ac-test.ts`. Each test failed once before the implementation existed.
-- [ ] `npm run check` passes: lint, format check, type check, tests with coverage.
+- [ ] Every criterion has a test: in TypeScript declared with `acTest` from `tools/testing/ac-test.ts`, in Monkey C a `(:test)` function under `test/` with a comment `// #<issue>-AC<n> | Given … | When … | Then …` directly above it. Each test failed once before the implementation existed.
+- [ ] `npm run check` passes: lint, format check, type check, Monkey C tests on `fenix7`, tests with coverage.
 - [ ] No test is skipped, deleted or weakened. Coverage is not below `coverage-baseline.json`.
 - [ ] The branch is named `<issue>-<slug>`. The pull request says `Closes #<issue>` and has assignee, label, project and milestone.
 - [ ] The pull request changes only what belongs to the story. Side findings become new issues.

@@ -23,3 +23,16 @@ acTest(
     }
   },
 );
+
+acTest(
+  "#9-AC7",
+  {
+    given: "the README",
+    when: "it is read",
+    then: "it names Connect IQ SDK 9.3.1 as the build SDK",
+  },
+  () => {
+    const text = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+    expect(text).toMatch(/Connect IQ SDK 9\.3\.1/);
+  },
+);

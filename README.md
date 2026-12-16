@@ -1,8 +1,51 @@
-# project-template
+# selftopo-watchface
 
-A GitHub template repository that enforces a Definition of Ready and a Definition of Done. A change that violates the rules fails in CI, every test shows up on a public test dashboard, and every merge to `main` becomes a version.
+**Selftopo Höhenprofil** is a Connect IQ watch face for the Garmin fēnix 7. It draws the day's Body Battery as a mountain profile, with time, date, sun, weather, altitude, vitals, steps and calories around it. Everything is read on the watch; the face works offline.
 
-Live example: the [test dashboard of this repository](https://sh4rkfx.github.io/project-template/).
+Status: version 0.1.0 shows the time on black. The design is in [the spec](docs/superpowers/specs/2026-12-15-hoehenprofil-watch-face-design.md), the steps in [the plan](docs/superpowers/plans/2026-12-15-hoehenprofil-watch-face.md), and the target look in [the mock-up](docs/mockup/selftopo-watchface-mock.png).
+
+The repository was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template). Its rules apply here: see the sections from "What the template enforces" on.
+
+## Build and test the watch face
+
+Builds, unit tests and the simulator run locally with **Connect IQ SDK 9.3.1** and the device "fēnix 7 / quatix 7" (`fenix7`, API level 5.2, 260 × 260 px), both installed with the Connect IQ SDK Manager. The SDK Manager needs a Garmin developer account.
+
+1. Install the SDK Manager from [developer.garmin.com](https://developer.garmin.com/connect-iq/sdk/), download SDK 9.3.1 with "Use this SDK", and download the device `fēnix 7 / quatix 7`.
+2. Create a developer key outside the repository. Never commit it; `.gitignore` ignores `*.der` and `*.pem`.
+
+   ```sh
+   mkdir -p ~/.ciq && chmod 700 ~/.ciq
+   openssl genrsa -out ~/.ciq/developer_key.pem 4096
+   openssl pkcs8 -topk8 -inform PEM -outform DER -in ~/.ciq/developer_key.pem -out ~/.ciq/developer_key.der -nocrypt
+   ```
+
+3. Use the scripts. `CIQ_SDK` and `CIQ_KEY` override the SDK folder and the key.
+
+| Command              | What it does                                                                    |
+| -------------------- | ------------------------------------------------------------------------------- |
+| `npm run build:ciq`  | Builds `bin/selftopo.prg` for `fenix7`                                          |
+| `npm run test:ciq`   | Runs the Monkey C unit tests in the simulator, output in `test-results/ciq.txt` |
+| `scripts/ciq.sh run` | Builds the face and opens it in the simulator                                   |
+| `npm run check`      | Lint, format check, type check, Monkey C tests, Vitest tests with coverage      |
+
+CI runs the Monkey C tests in the Docker image `ghcr.io/matco/connectiq-tester`, pinned by digest. That image ships Connect IQ SDK 9.3.0 with the `fenix7` device files and builds with a throwaway key; local builds stay on 9.3.1.
+
+**Memory.** A watch face on the fēnix 7 may use 131,072 bytes (128 KiB, from the device's `compiler.json`); the simulator shows 123.8 kB available to the app. Version 0.1.0 measured 5.3 kB in use and a peak of 7.5 kB in the simulator's memory view.
+
+## Monkey C tests
+
+Monkey C tests are `(:test)` functions under `test/`. A function name cannot carry the title grammar, so the criterion ID and the Given/When/Then text go in a comment directly above the annotation:
+
+```monkeyc
+// #9-AC2 | Given the hour 7 and the minute 5 | When the face formats the time | Then the text is 07:05
+(:test)
+function timeTextPadsHourAndMinute(logger as Test.Logger) as Boolean {
+    Test.assertEqual(FaceView.timeText(7, 5), "07:05");
+    return true;
+}
+```
+
+`tools/results/read-ciq-report.ts` reads the Run No Evil output together with these comments. The checks and the test dashboard list Monkey C tests next to the Vitest tests. A test without the comment fails the dashboard build, like a Vitest test outside the title grammar. Run No Evil reports no durations, so Monkey C tests show 0 ms.
 
 ## What the template enforces
 
@@ -19,6 +62,7 @@ The full rules are in [Definition of Ready](docs/definition-of-ready.md), [Defin
 | The pull request is on a project board                           | CI job `pr-rules`, needs a secret, see below |
 | The branch name starts with the story number                     | CI job `pr-rules`                            |
 | Dependencies, secrets and code are scanned                       | CI job `security`                            |
+| Monkey C unit tests pass on `fenix7`                             | CI job `tests`                               |
 | Every merge is a tagged version with a GitHub release            | Workflow `Release`                           |
 | The dashboard shows the tests of the latest version              | Workflow `Release`                           |
 
@@ -90,7 +134,3 @@ GitHub Free offers rulesets and GitHub Pages for public repositories only. In a 
 
 - CI still runs and shows every violation, but nothing blocks the merge.
 - The dashboard is available as the workflow artifact only; remove the `pages` job from `.github/workflows/release.yml`.
-
-## Replace the sample
-
-`src/sample/` contains a small slug function with a unit test and an integration test. It exists so that this repository can prove the rules on itself. Delete it in a real project.

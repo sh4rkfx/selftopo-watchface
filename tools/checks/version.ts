@@ -41,3 +41,15 @@ export function checkVersion({ prVersion, mainVersion, changelog }: VersionInput
   }
   return findings;
 }
+
+/** Name of the template's package; a main branch that still carries it has no version of its own yet. */
+const TEMPLATE_PACKAGE = "project-template";
+
+/**
+ * Version on main from its package.json text. While main still holds the
+ * template's package.json, the project has no version of its own and starts at 0.0.0.
+ */
+export function mainVersionOf(packageJson: string): string {
+  const pkg = JSON.parse(packageJson) as { name?: string; version: string };
+  return pkg.name === TEMPLATE_PACKAGE ? "0.0.0" : pkg.version;
+}

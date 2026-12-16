@@ -3,3 +3,6 @@
 /test-results/
 /dashboard/
 /.superpowers/
+/bin/
+*.der
+*.pem

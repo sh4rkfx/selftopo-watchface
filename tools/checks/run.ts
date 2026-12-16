@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { readVitestReport } from "../results/read-vitest-report";
+import { readAllRecords } from "../results/read-all";
 import { checkCoverage } from "./coverage";
 import type { PullRequest } from "./github";
 import { checkSidebar } from "./sidebar";
@@ -54,7 +54,7 @@ function readJson<T>(deps: CheckDeps, path: string): T {
 }
 
 function records(deps: CheckDeps) {
-  return readVitestReport(join(deps.cwd, "test-results/vitest.json"), deps.cwd);
+  return readAllRecords(deps.cwd);
 }
 
 function skipped(deps: CheckDeps): string[] {

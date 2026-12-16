@@ -1,8 +1,8 @@
 {
-  "name": "project-template",
-  "version": "1.0.0",
+  "name": "selftopo-watchface",
+  "version": "0.1.0",
   "private": true,
-  "description": "Project template that enforces a Definition of Ready and Definition of Done",
+  "description": "Selftopo Höhenprofil: a Connect IQ watch face for the Garmin fēnix 7",
   "type": "module",
   "scripts": {
     "lint": "eslint . --max-warnings 0",
@@ -10,9 +10,11 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
-    "check": "npm run lint && npm run format:check && npm run typecheck && npm test",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test:ciq && npm test",
     "dashboard": "tsx tools/dashboard/cli.ts",
-    "check:rules": "tsx tools/checks/cli.ts"
+    "check:rules": "tsx tools/checks/cli.ts",
+    "build:ciq": "scripts/ciq.sh build",
+    "test:ciq": "scripts/ciq.sh test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

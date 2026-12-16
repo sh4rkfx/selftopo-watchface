@@ -87,12 +87,12 @@ class Renderer {
         var ys = Layout.VITALS_Y;
         var x = Layout.VITALS_ICON_X;
         var valueX = Layout.VITALS_VALUE_X;
-        icon(dc, x, ys[0] as Number, Icons.glyph(Icons.ROLE_BOLT), accent);
-        text(dc, valueX, ys[0] as Number, _medium, Rules.dash(data.bodyBattery), accent, Graphics.TEXT_JUSTIFY_LEFT);
+        var stateColour = Palette.bodyBatteryColour(data.bodyBattery);
+        icon(dc, x, ys[0] as Number, Icons.glyph(Icons.ROLE_BOLT), stateColour);
+        text(dc, valueX, ys[0] as Number, _medium, Rules.dash(data.bodyBattery), stateColour, Graphics.TEXT_JUSTIFY_LEFT);
         icon(dc, x, ys[1] as Number, Icons.glyph(Icons.ROLE_HEART), Palette.HEART);
         text(dc, valueX, ys[1] as Number, _medium, Rules.dash(data.heartRate), Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
-        var stressLevel = Rules.stressLevel(data.stress);
-        icon(dc, x, ys[2] as Number, Icons.glyph(Icons.ROLE_STRESS), stressLevel == null ? Palette.GREY_3 : Palette.stressColor(stressLevel));
+        icon(dc, x, ys[2] as Number, Icons.glyph(Icons.ROLE_STRESS), Palette.stressIconColour(data.stress));
         text(dc, valueX, ys[2] as Number, _medium, Rules.dash(data.stress), Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
     }
 

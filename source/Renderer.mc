@@ -165,7 +165,7 @@ class Renderer {
 
     private function drawSun(dc as Graphics.Dc, data as FaceData) as Void {
         var x = Layout.SUN_X;
-        var iconBaseline = Layout.SUN_TIME_Y - 20;
+        var iconBaseline = Layout.SUN_ICON_Y;
         var event = data.now == null ? null : Rules.nextSunEvent(data.now as Number, data.sunriseToday, data.sunsetToday, data.sunriseTomorrow);
         if (event == null) {
             icon(dc, x - ICON / 2, iconBaseline, Icons.glyph(Icons.ROLE_SUNRISE), Palette.GREY_3);

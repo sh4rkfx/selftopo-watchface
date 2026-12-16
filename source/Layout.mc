@@ -26,20 +26,21 @@ module Layout {
 
     // Time: date column, clock, sun column.
     const DATE_X = 45;
-    const DATE_WEEKDAY_Y = 58;
-    const DATE_DAY_Y = 80;
-    const DATE_MONTH_Y = 92;
+    const DATE_WEEKDAY_Y = 64;
+    const DATE_DAY_Y = 86;
+    const DATE_MONTH_Y = 98;
     const CLOCK_X = 130;
     const CLOCK_Y = 90;
     const CUT_LINES = [57, 68, 79];
     const SUN_X = 215;
-    const SUN_TIME_Y = 80;
-    const SUN_LABEL_Y = 92;
+    const SUN_ICON_Y = 66;
+    const SUN_TIME_Y = 86;
+    const SUN_LABEL_Y = 98;
 
     // Outside: weather and altitude.
     const WEATHER_X = 74;
     const ALTITUDE_X = 140;
-    const OUTSIDE_Y = 113;
+    const OUTSIDE_Y = 118; // spec 113 until 16 Dec 2026; lower so the lowered sun label clears it
 
     // Body: time axis and vitals column.
     const AXIS_BAR_Y = 200; // spec 202: directly under the mountain so the 4 px bar clears the labels

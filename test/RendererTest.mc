@@ -50,21 +50,6 @@ function thousandsSeparatorPerLanguage(logger as Test.Logger) as Boolean {
     return true;
 }
 
-// #25-AC6 | Given the clock area | When the four minute layers are computed | Then they meet at the cut lines y 57, 68 and 79, and their colours run from the lightest on top to the darkest at the bottom
-(:test)
-function minuteLayersMeetAtCuts(logger as Test.Logger) as Boolean {
-    var layers = Layout.minuteLayers();
-    Test.assert(layers.size() == 4);
-    for (var i = 0; i < 3; i++) {
-        Test.assert(cell(layers, i, 1) == (Layout.CUT_LINES[i] as Number));
-        Test.assert(cell(layers, i + 1, 0) == (Layout.CUT_LINES[i] as Number));
-    }
-    for (var i = 0; i < 4; i++) {
-        Test.assert(cell(layers, i, 2) == (Palette.MINUTES[i] as Number));
-    }
-    return true;
-}
-
 // #25-AC7 | Given the four Body Battery bands | When their upper edges are computed | Then they are at y 181, 163, 145 and 127
 (:test)
 function bandTops(logger as Test.Logger) as Boolean {

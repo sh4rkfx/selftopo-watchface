@@ -10,8 +10,8 @@ module Palette {
     const GREY_4 = 0x2C2C2C;
     const BLACK = 0x000000;
 
-    // Minute shades, top to bottom.
-    const MINUTES = [0x9FE1CB, 0x7DD5B8, 0x5DCAA5, 0x3FB48D];
+    // Minutes: one mint tone (the mock-up's #5DCAA5; four layered shades until 16 Dec 2026).
+    const MINUTE = 0x5DCAA5;
 
     const PILL = 0x22383C;
     const PILL_TEXT = 0x9FE1CB;
@@ -85,7 +85,7 @@ module Palette {
     // and light pastels almost white, so the shades that carry meaning are saturated and picked
     // by hand; every other colour is rounded per channel. The spec lists the device colours.
     const DEVICE = {
-        0x9FE1CB => 0xAAFFAA, 0x7DD5B8 => 0x55FFAA, 0x5DCAA5 => 0x55AAAA, 0x3FB48D => 0x00AA55, // minutes
+        0x5DCAA5 => 0x00FFAA, // minutes
         0x639922 => 0xAAFF00, 0x3B6D11 => 0x00FF00, 0x27500A => 0x00AA00, 0x173404 => 0x005500, // green bands
         0xD98A3A => 0xFFAA00, 0xA8642A => 0xFF5500, 0x74431C => 0xAA5500, 0x45270F => 0x550000, // orange bands
         0xD9534F => 0xFF5555, 0xA33B37 => 0xFF0000, 0x6E2624 => 0xAA0000, 0x401614 => 0x550000, // red bands
@@ -112,9 +112,9 @@ module Palette {
 
     // Every colour of the palette.
     function all() as Array<Number> {
-        var colours = [WHITE, GREY_1, GREY_2, GREY_3, GREY_4, BLACK, PILL, PILL_TEXT, TERRACOTTA, HEART,
+        var colours = [WHITE, MINUTE, GREY_1, GREY_2, GREY_3, GREY_4, BLACK, PILL, PILL_TEXT, TERRACOTTA, HEART,
             BLUE, YELLOW, ORANGE, RED, ACCENT_GREEN, ACCENT_ORANGE, ACCENT_RED] as Array<Number>;
-        var sets = [MINUTES, BANDS_GREEN, BANDS_ORANGE, BANDS_RED];
+        var sets = [BANDS_GREEN, BANDS_ORANGE, BANDS_RED];
         for (var i = 0; i < sets.size(); i++) {
             colours.addAll(sets[i] as Array<Number>);
         }
@@ -131,5 +131,10 @@ module Palette {
     function stressIconColour(value as Number?) as Number {
         var level = Rules.stressLevel(value);
         return device(level == null ? GREY_3 : stressColor(level));
+    }
+
+    // Device colours of the clock: [hours, minutes and colon].
+    function clockColours() as Array<Number> {
+        return [device(WHITE), device(MINUTE)];
     }
 }

@@ -1,2 +1,4 @@
 project.manifest = manifest.xml
 base.sourcePath = source;test
+# Demo code is only compiled by demo.jungle.
+base.excludeAnnotations = demo

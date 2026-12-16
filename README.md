@@ -2,7 +2,7 @@
 
 **Selftopo Höhenprofil** is a Connect IQ watch face for the Garmin fēnix 7. It draws the day's Body Battery as a mountain profile, with time, date, sun, weather, altitude, vitals, steps and calories around it. Everything is read on the watch; the face works offline.
 
-Status: version 0.4.0 reads every value from the watch into one snapshot and prints it as text; the drawn face follows. The face asks for the permissions `SensorHistory` (Body Battery, stress and pulse history) and `ComplicationSubscriber` (battery, sunrise, sunset, altitude); it uses no position permission. The design is in [the spec](docs/superpowers/specs/2026-12-15-hoehenprofil-watch-face-design.md), the steps in [the plan](docs/superpowers/plans/2026-12-15-hoehenprofil-watch-face.md), and the target look in [the mock-up](docs/mockup/selftopo-watchface-mock.png).
+Status: version 0.5.0 draws the face from the watch's values in the layout of the mock-up, still with system fonts and simple icons; bitmap fonts, icons and colour tuning follow. The face asks for the permissions `SensorHistory` (Body Battery, stress and pulse history) and `ComplicationSubscriber` (battery, sunrise, sunset, altitude); it uses no position permission. The design is in [the spec](docs/superpowers/specs/2026-12-15-hoehenprofil-watch-face-design.md), the steps in [the plan](docs/superpowers/plans/2026-12-15-hoehenprofil-watch-face.md), and the target look in [the mock-up](docs/mockup/selftopo-watchface-mock.png).
 
 The repository was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template). Its rules apply here: see the sections from "What the template enforces" on.
 
@@ -21,12 +21,13 @@ Builds, unit tests and the simulator run locally with **Connect IQ SDK 9.3.1** a
 
 3. Use the scripts. `CIQ_SDK` and `CIQ_KEY` override the SDK folder and the key. Both build and tests compile with strict type checking (`-l 3`), as CI does.
 
-| Command              | What it does                                                                    |
-| -------------------- | ------------------------------------------------------------------------------- |
-| `npm run build:ciq`  | Builds `bin/selftopo.prg` for `fenix7`                                          |
-| `npm run test:ciq`   | Runs the Monkey C unit tests in the simulator, output in `test-results/ciq.txt` |
-| `scripts/ciq.sh run` | Builds the face and opens it in the simulator                                   |
-| `npm run check`      | Lint, format check, type check, Monkey C tests, Vitest tests with coverage      |
+| Command                       | What it does                                                                                          |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `npm run build:ciq`           | Builds `bin/selftopo.prg` for `fenix7`                                                                |
+| `npm run test:ciq`            | Runs the Monkey C unit tests in the simulator, output in `test-results/ciq.txt`                       |
+| `scripts/ciq.sh run`          | Builds the face and opens it in the simulator                                                         |
+| `scripts/ciq.sh demo <state>` | Opens the face with a fixed demo state: `all`, `noweather`, `nohistory`, `battery9`, `bb40` or `bb20` |
+| `npm run check`               | Lint, format check, type check, Monkey C tests, Vitest tests with coverage                            |
 
 CI runs the Monkey C tests in the Docker image `ghcr.io/matco/connectiq-tester`, pinned by digest. That image ships Connect IQ SDK 9.3.0 with the `fenix7` device files and builds with a throwaway key; local builds stay on 9.3.1.
 

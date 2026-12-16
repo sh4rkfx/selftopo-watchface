@@ -27,7 +27,7 @@ module Layout {
     const CLOCK_X = 130;
     const CLOCK_Y = 90;
     const CUT_LINES = [57, 68, 79];
-    const SUN_X = 215;
+    const SUN_X = 220; // spec 215, moved right so wide system-font digits clear the clock
     const SUN_TIME_Y = 80;
     const SUN_LABEL_Y = 92;
 
@@ -84,5 +84,51 @@ module Layout {
         }
         var newest = buckets[buckets.size() - 1];
         return [bucketCentreX(newest[0] as Number), bbToY(newest[1] as Number)];
+    }
+
+    // Battery segment i as [start, end] in compass degrees (0 at the top, clockwise). The
+    // segments run from BATTERY_ARC_FROM_DEG over the top to BATTERY_ARC_TO_DEG with a gap of
+    // BATTERY_SEGMENT_GAP_DEG between neighbours.
+    const BATTERY_SEGMENT_GAP_DEG = 1.0;
+
+    function batterySegment(index as Number) as Array<Float> {
+        var span = (360 - BATTERY_ARC_FROM_DEG + BATTERY_ARC_TO_DEG).toFloat();
+        var pitch = (span + BATTERY_SEGMENT_GAP_DEG) / BATTERY_ARC_SEGMENTS;
+        var start = BATTERY_ARC_FROM_DEG + index * pitch;
+        return [wrapDegrees(start), wrapDegrees(start + pitch - BATTERY_SEGMENT_GAP_DEG)];
+    }
+
+    function wrapDegrees(deg as Float) as Float {
+        return deg >= 360.0 ? deg - 360.0 : deg;
+    }
+
+    // The clock digits span CLOCK_DIGIT_HEIGHT above the baseline. The minutes are drawn in four
+    // layers [yTop, yBottom, colour] that meet at the cut lines, lightest on top.
+    const CLOCK_DIGIT_HEIGHT = 44;
+
+    function minuteLayers() as Array<Array> {
+        var edges = [CLOCK_Y - CLOCK_DIGIT_HEIGHT, CUT_LINES[0], CUT_LINES[1], CUT_LINES[2], CLOCK_Y];
+        var layers = [] as Array<Array>;
+        for (var i = 0; i < 4; i++) {
+            layers.add([edges[i], edges[i + 1], Palette.MINUTES[i]]);
+        }
+        return layers;
+    }
+
+    // Upper edge of Body Battery band i (0 is the bottom band, 25 points each).
+    function bandTop(index as Number) as Number {
+        return bbToY((index + 1) * 25);
+    }
+
+    // Daylight bar on the time axis as [x0, x1], or null when a sun time is missing.
+    function daylightBar(sunrise as Number?, sunset as Number?, midnight as Number) as Array<Number>? {
+        if (sunrise == null || sunset == null) {
+            return null;
+        }
+        return [timeToX(clampDay(sunrise - midnight)), timeToX(clampDay(sunset - midnight))];
+    }
+
+    function clampDay(seconds as Number) as Number {
+        return seconds < 0 ? 0 : (seconds > SECONDS_PER_DAY ? SECONDS_PER_DAY : seconds);
     }
 }

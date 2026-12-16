@@ -107,6 +107,7 @@ class DataProvider {
             meters = complicationValue(Complications.COMPLICATION_TYPE_ALTITUDE);
         }
         data.altitude = Rules.altitudeFor(meters, settings.elevationUnits);
+        data.altitudeStatute = settings.elevationUnits == System.UNIT_STATUTE;
     }
 
     // The bucketed history is read at most once per minute; the current value is the newest

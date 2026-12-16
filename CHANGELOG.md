@@ -6,6 +6,20 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [0.5.0] - 2026-12-16
+
+### Added
+
+- `Renderer` draws the five groups of the mock-up from one snapshot: battery arc and label; date, clock with layered minutes and cuts, next sun event; weather and altitude; the Body Battery mountain in four bands with ridge, now marker, daylight bar, hour labels and vitals; steps and calories (#25).
+- Placeholder icons from simple shapes (`Icons`) until the icon font of epic #6 (#25).
+- Rules for the seven weather icons, the sun label and the thousands separator per language; layout for battery segments, minute layers, band edges and the daylight bar; strings "Sunrise"/"Sunset" and "Aufgang"/"Untergang" (#25).
+- Demo build: `scripts/ciq.sh demo <state>` shows one of six fixed states in the simulator; release builds contain no demo code (#25).
+
+### Changed
+
+- The face draws itself instead of printing the snapshot as text (#25).
+- The sun group moved from x 215 to x 220 so the wider system-font digits clear the clock (#25).
+
 ## [0.4.0] - 2026-12-16
 
 ### Added

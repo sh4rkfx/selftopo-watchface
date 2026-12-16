@@ -17,6 +17,7 @@ class FaceData {
     var sunsetToday as Number?;
     var sunriseTomorrow as Number?;
     var altitude as Number?;
+    var altitudeStatute as Boolean = false;
     var bodyBattery as Number?;
     var bodyBatteryHistory as Array<Array> = [] as Array<Array>;
     var heartRate as Number?;

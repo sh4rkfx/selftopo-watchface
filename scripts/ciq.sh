@@ -3,6 +3,7 @@
 #   scripts/ciq.sh build   -> bin/selftopo.prg
 #   scripts/ciq.sh test    -> runs Run No Evil in the simulator, output in test-results/ciq.txt
 #   scripts/ciq.sh run     -> builds and opens the face in the simulator
+#   scripts/ciq.sh demo S  -> opens the face with the fixed demo state S (test/DemoStates.mc)
 # CIQ_SDK overrides the SDK folder, CIQ_KEY the developer key (default ~/.ciq/developer_key.der).
 set -euo pipefail
 
@@ -35,8 +36,17 @@ case "${1:-}" in
     simulator
     "$SDK/bin/monkeydo" bin/selftopo.prg "$DEVICE"
     ;;
+  demo)
+    state="${2:-all}"
+    grep -q "\"$state\"" test/DemoStates.mc || { echo "Unknown demo state: $state" >&2; exit 2; }
+    mkdir -p bin/demo
+    printf 'const DEMO_STATE = "%s";\n' "$state" > bin/demo/State.mc
+    "$SDK/bin/monkeyc" -f "monkey.jungle;demo.jungle" -d "$DEVICE" -y "$KEY" -o bin/demo.prg -w -l 3
+    simulator
+    "$SDK/bin/monkeydo" bin/demo.prg "$DEVICE"
+    ;;
   *)
-    echo "Usage: scripts/ciq.sh build|test|run" >&2
+    echo "Usage: scripts/ciq.sh build|test|run|demo [state]" >&2
     exit 2
     ;;
 esac

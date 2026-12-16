@@ -6,6 +6,13 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [0.2.0] - 2026-12-16
+
+### Added
+
+- `Rules` module: Body Battery and stress levels with Garmin's thresholds, values outside 0–100 ignored, lit watch battery segments (36) and the critical state at 10 % or less, the next sun event, clock in 12/24-hour format with two hour digits, thousands separator and the dash for missing values (#14).
+- `Palette` module: mock-up colours, mountain bands and accent per Body Battery state (green, orange, red) and stress colours (#14).
+
 ## [0.1.1] - 2026-12-16
 
 ### Fixed

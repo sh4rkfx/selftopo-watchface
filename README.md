@@ -2,9 +2,60 @@
 
 **Selftopo Höhenprofil** is a Connect IQ watch face for the Garmin fēnix 7. It draws the day's Body Battery as a mountain profile, with time, date, sun, weather, altitude, vitals, steps and calories around it. Everything is read on the watch; the face works offline.
 
-Status: version 0.6.0 draws the face from the watch's values with the mock-up's digits (Bebas Neue), outline icons (Tabler Icons) and colours mapped to the display's 64 colours. Third-party licences are in [LICENSES.md](LICENSES.md). The face asks for the permissions `SensorHistory` (Body Battery, stress and pulse history) and `ComplicationSubscriber` (battery, sunrise, sunset, altitude); it uses no position permission. The design is in [the spec](docs/superpowers/specs/2026-12-15-hoehenprofil-watch-face-design.md), the steps in [the plan](docs/superpowers/plans/2026-12-15-hoehenprofil-watch-face.md), and the target look in [the mock-up](docs/mockup/selftopo-watchface-mock.png).
+Status: version 1.0.0, accepted on the wearer's fēnix 7. Third-party licences are in [LICENSES.md](LICENSES.md). The design is in [the spec](docs/superpowers/specs/2026-12-15-hoehenprofil-watch-face-design.md), the steps in [the plan](docs/superpowers/plans/2026-12-15-hoehenprofil-watch-face.md), and the target look in [the mock-up](docs/mockup/selftopo-watchface-mock.png).
 
 The repository was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template). Its rules apply here: see the sections from "What the template enforces" on.
+
+## What the face shows
+
+![The face with the mock-up's example values in the simulator](docs/screenshots/0.6.0-demo-all.jpg)
+
+From top to bottom:
+
+| Group    | Shows                                                                                                                                                                          |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Watch    | Battery as one smooth arc, filled by the percent, and as a battery icon with the percent                                                                                       |
+| Time     | Weekday, day and month; hours and minutes; the next sunrise or sunset with its time                                                                                            |
+| Outside  | Weather icon, temperature and today's low; altitude                                                                                                                            |
+| Body     | Today's Body Battery since midnight as a mountain in half-hour steps, a marker on the newest value, the daylight span on the time axis; current Body Battery, pulse and stress |
+| Activity | Steps and calories today                                                                                                                                                       |
+
+A value that the watch cannot provide shows as a dash; the rest of the face still draws. The clock follows the watch's 12/24-hour setting without AM/PM, temperature and altitude follow its units, and weekday, month and sun label follow its language (German or English, English otherwise).
+
+## Levels and colours
+
+| Value        | Level    | Range     | Colour |
+| ------------ | -------- | --------- | ------ |
+| Body Battery | High     | 76 to 100 | Green  |
+| Body Battery | Medium   | 51 to 75  | Green  |
+| Body Battery | Low      | 26 to 50  | Orange |
+| Body Battery | Very low | 0 to 25   | Red    |
+| Stress       | Rest     | 0 to 25   | Blue   |
+| Stress       | Low      | 26 to 50  | Yellow |
+| Stress       | Medium   | 51 to 75  | Orange |
+| Stress       | High     | 76 to 100 | Red    |
+
+The Body Battery level colours the whole mountain, its ridge, the bolt and the number; the stress level colours the stress icon. The battery arc turns red at 10 percent or less. The display has 64 colours; `Palette.device` maps the mock-up's colours to them.
+
+## Install on the watch
+
+1. Build the release version: `scripts/ciq.sh release` writes `bin/selftopo-release.prg`.
+2. Connect the fēnix 7 by USB. It is an MTP device: on a Mac use an MTP app such as [OpenMTP](https://openmtp.ganeshrvel.com/); the Finder does not show it.
+3. Copy `bin/selftopo-release.prg` into `GARMIN/Apps` on the watch.
+4. Unplug the watch, hold Menu, choose Watch Face and select "Selftopo Höhenprofil". Allow the sensor history and complication access when the watch asks.
+
+The demo app from `scripts/ciq.sh demo` is called "Selftopo Demo"; remove it under Watch Face on the watch when you no longer need it.
+
+## Known limits
+
+- Only the fēnix 7 (API 5.2, 260 × 260 pixels) is supported.
+- No Training Readiness, HRV or sleep data: Connect IQ gives a watch face no access to them.
+- The mountain shows today only, from local midnight; it is empty right after midnight and starts later when the watch's history does not reach back to midnight.
+- Sunrise and sunset come from the watch's complications, because the face asks for no position permission; tomorrow's sunrise is today's plus 24 hours and can be off by a minute or two.
+- Pulse, stress and the history are read at most once a minute.
+- No settings, no tap actions, no seconds, no night variants of the weather icons.
+- Indoors with the backlight on, the reflective display makes every colour look bluish; the colours are chosen for daylight, where the display shows them as intended.
+- The simulator's Body Battery history runs into the future, so the mountain in the simulator shows a single step; use the demo states to see the drawing.
 
 ## Build and test the watch face
 

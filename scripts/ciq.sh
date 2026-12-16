@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds the watch face or runs its Monkey C unit tests with the local Connect IQ SDK.
-#   scripts/ciq.sh build   -> bin/selftopo.prg
+#   scripts/ciq.sh build   -> bin/selftopo.prg (debug build)
+#   scripts/ciq.sh release -> bin/selftopo-release.prg (release build for the watch, -r leaves out debug-only code)
 #   scripts/ciq.sh test    -> runs Run No Evil in the simulator, output in test-results/ciq.txt
 #   scripts/ciq.sh run     -> builds and opens the face in the simulator
 #   scripts/ciq.sh demo S  -> opens the face with the fixed demo state S (test/DemoStates.mc),
@@ -23,6 +24,9 @@ simulator() {
 case "${1:-}" in
   build)
     "$SDK/bin/monkeyc" -f monkey.jungle -d "$DEVICE" -y "$KEY" -o bin/selftopo.prg -w -l 3
+    ;;
+  release)
+    "$SDK/bin/monkeyc" -f monkey.jungle -d "$DEVICE" -y "$KEY" -o bin/selftopo-release.prg -w -l 3 -r
     ;;
   test)
     "$SDK/bin/monkeyc" -f monkey.jungle -d "$DEVICE" -y "$KEY" --unit-test -o bin/test.prg -w -l 3
@@ -47,7 +51,7 @@ case "${1:-}" in
     "$SDK/bin/monkeydo" bin/demo.prg "$DEVICE"
     ;;
   *)
-    echo "Usage: scripts/ciq.sh build|test|run|demo [state]" >&2
+    echo "Usage: scripts/ciq.sh build|release|test|run|demo [state]" >&2
     exit 2
     ;;
 esac

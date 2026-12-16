@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [0.6.1] - 2026-12-16
+
+### Fixed
+
+- The altitude group moves right when wide temperatures (Fahrenheit, below zero) would reach it; before, the low temperature touched the mountain icon (#32).
+
 ## [0.6.0] - 2026-12-16
 
 ### Added

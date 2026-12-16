@@ -36,3 +36,18 @@ acTest(
     expect(text).toMatch(/Connect IQ SDK 9\.3\.1/);
   },
 );
+
+acTest(
+  "#31-AC1",
+  {
+    given: "the README",
+    when: "it is read",
+    then: 'it has the sections "What the face shows", "Levels and colours", "Install on the watch" and "Known limits"',
+  },
+  () => {
+    const text = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+    for (const heading of ["What the face shows", "Levels and colours", "Install on the watch", "Known limits"]) {
+      expect(text).toMatch(new RegExp(`^## ${heading}$`, "m"));
+    }
+  },
+);

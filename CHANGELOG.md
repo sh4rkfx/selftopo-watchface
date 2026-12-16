@@ -6,6 +6,16 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [0.7.0] - 2026-12-16
+
+### Changed
+
+- The watch battery is one continuous arc, filled from its left end over the top by the battery percent, the rest dark; it stays red at 10 % or less. It replaces the 36 segments (#43).
+
+### Removed
+
+- `Rules.litSegments` and `Layout.batterySegment` with their tests `#14-AC5`, `#14-AC6` and `#25-AC1`, superseded by #43.
+
 ## [0.6.5] - 2026-12-16
 
 ### Fixed

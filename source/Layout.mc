@@ -16,7 +16,6 @@ module Layout {
     const BATTERY_ARC_WIDTH = 7;
     const BATTERY_ARC_FROM_DEG = 318;
     const BATTERY_ARC_TO_DEG = 42;
-    const BATTERY_ARC_SEGMENTS = 36;
     const BATTERY_LABEL_Y = 32;
 
     // Time: date column, clock, sun column.
@@ -88,16 +87,14 @@ module Layout {
         return [bucketCentreX(newest[0] as Number), bbToY(newest[1] as Number)];
     }
 
-    // Battery segment i as [start, end] in compass degrees (0 at the top, clockwise). The
-    // segments run from BATTERY_ARC_FROM_DEG over the top to BATTERY_ARC_TO_DEG with a gap of
-    // BATTERY_SEGMENT_GAP_DEG between neighbours.
-    const BATTERY_SEGMENT_GAP_DEG = 1.0;
-
-    function batterySegment(index as Number) as Array<Float> {
+    // Battery arc as [from, fillEnd, to] in compass degrees (0 at the top, clockwise): the arc runs
+    // from BATTERY_ARC_FROM_DEG over the top to BATTERY_ARC_TO_DEG; it is filled from its start
+    // to fillEnd. No value counts as empty.
+    function batteryArc(percent as Number?) as Array<Float> {
+        var p = percent == null ? 0 : (percent < 0 ? 0 : (percent > 100 ? 100 : percent));
         var span = (360 - BATTERY_ARC_FROM_DEG + BATTERY_ARC_TO_DEG).toFloat();
-        var pitch = (span + BATTERY_SEGMENT_GAP_DEG) / BATTERY_ARC_SEGMENTS;
-        var start = BATTERY_ARC_FROM_DEG + index * pitch;
-        return [wrapDegrees(start), wrapDegrees(start + pitch - BATTERY_SEGMENT_GAP_DEG)];
+        var from = BATTERY_ARC_FROM_DEG.toFloat();
+        return [from, wrapDegrees(from + span * p / 100.0), BATTERY_ARC_TO_DEG.toFloat()];
     }
 
     function wrapDegrees(deg as Float) as Float {

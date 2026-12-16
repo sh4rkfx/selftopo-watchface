@@ -35,15 +35,20 @@ class Renderer {
         drawActivity(dc, data);
     }
 
-    // Battery arc and label.
+    // Battery arc (filled and empty part) and label.
     function drawWatch(dc as Graphics.Dc, data as FaceData) as Void {
-        var lit = Rules.litSegments(data.batteryPercent);
-        var litColour = Palette.batteryLit(data.batteryPercent);
+        var arc = Layout.batteryArc(data.batteryPercent);
+        var from = toArcDegrees(arc[0]);
+        var fillEnd = toArcDegrees(arc[1]);
+        var to = toArcDegrees(arc[2]);
         dc.setPenWidth(Layout.BATTERY_ARC_WIDTH);
-        for (var i = 0; i < Layout.BATTERY_ARC_SEGMENTS; i++) {
-            var segment = Layout.batterySegment(i);
-            ink(dc, i < lit ? litColour : Palette.GREY_4);
-            dc.drawArc(CENTRE, CENTRE, Layout.BATTERY_ARC_RADIUS, Graphics.ARC_CLOCKWISE, toArcDegrees(segment[0]), toArcDegrees(segment[1]));
+        if (fillEnd != to) {
+            ink(dc, Palette.GREY_4);
+            dc.drawArc(CENTRE, CENTRE, Layout.BATTERY_ARC_RADIUS, Graphics.ARC_CLOCKWISE, fillEnd, to);
+        }
+        if (fillEnd != from) {
+            ink(dc, Palette.batteryLit(data.batteryPercent));
+            dc.drawArc(CENTRE, CENTRE, Layout.BATTERY_ARC_RADIUS, Graphics.ARC_CLOCKWISE, from, fillEnd);
         }
         dc.setPenWidth(1);
 

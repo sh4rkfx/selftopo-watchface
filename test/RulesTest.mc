@@ -69,24 +69,6 @@ function stressLevelOutOfRange(logger as Test.Logger) as Boolean {
     return true;
 }
 
-// #14-AC5 | Given a watch battery of 0, 1, 50, 89 and 100 percent | When the lit arc segments are counted | Then the counts are 0, 0, 18, 32 and 36
-(:test)
-function litSegmentsPerPercent(logger as Test.Logger) as Boolean {
-    Test.assertEqual(Rules.litSegments(0), 0);
-    Test.assertEqual(Rules.litSegments(1), 0);
-    Test.assertEqual(Rules.litSegments(50), 18);
-    Test.assertEqual(Rules.litSegments(89), 32);
-    Test.assertEqual(Rules.litSegments(100), 36);
-    return true;
-}
-
-// #14-AC6 | Given no watch battery value | When the lit arc segments are counted | Then the count is 0
-(:test)
-function litSegmentsWithoutValue(logger as Test.Logger) as Boolean {
-    Test.assertEqual(Rules.litSegments(null), 0);
-    return true;
-}
-
 // #14-AC7 | Given a watch battery of 10, 11 percent or no value | When the critical state is checked | Then only 10 percent is critical
 (:test)
 function batteryCriticalAtTenPercent(logger as Test.Logger) as Boolean {

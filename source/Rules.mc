@@ -2,7 +2,7 @@ import Toybox.Lang;
 import Toybox.Math;
 import Toybox.System;
 
-// Pure rules of the face: levels, battery segments, the next sun event and formats.
+// Pure rules of the face: levels, battery state, the next sun event and formats.
 module Rules {
     // Level of a 0–100 value. For Body Battery LEVEL_1 is the worst, for stress it is rest.
     enum Level {
@@ -12,7 +12,6 @@ module Rules {
         LEVEL_4
     }
 
-    const BATTERY_SEGMENTS = 36;
     const BATTERY_CRITICAL_PERCENT = 10;
     const DASH = "–";
 
@@ -52,14 +51,6 @@ module Rules {
         return levelOf(v);
     }
 
-    // round(percent / 100 × 36), clamped to 0–36; no value lights nothing.
-    function litSegments(percent as Number?) as Number {
-        if (percent == null) {
-            return 0;
-        }
-        var p = percent < 0 ? 0 : (percent > 100 ? 100 : percent);
-        return (p * BATTERY_SEGMENTS + 50) / 100;
-    }
 
     function batteryCritical(percent as Number?) as Boolean {
         return percent != null && percent <= BATTERY_CRITICAL_PERCENT;

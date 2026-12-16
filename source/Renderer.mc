@@ -52,11 +52,25 @@ class Renderer {
         }
         dc.setPenWidth(1);
 
-        var label = Rules.dash(data.batteryPercent) + "%";
-        var width = ICON + 4 + dc.getTextWidthInPixels(label, _medium);
-        var x = CENTRE - width / 2;
-        icon(dc, x, Layout.BATTERY_LABEL_Y, Icons.glyph(Icons.ROLE_BATTERY), Palette.GREY_1);
-        text(dc, x + ICON + 4, Layout.BATTERY_LABEL_Y, _medium, label, Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
+        drawBatteryLabel(dc, data.batteryPercent);
+    }
+
+    // Battery icon (body, nub, fill by percent) and the percent in the small digits, centred.
+    private function drawBatteryLabel(dc as Graphics.Dc, percent as Number?) as Void {
+        var label = Rules.dash(percent) + "%";
+        var iconWidth = Layout.BATTERY_ICON_WIDTH + Layout.BATTERY_NUB_WIDTH;
+        var x = CENTRE - (iconWidth + 4 + dc.getTextWidthInPixels(label, _small)) / 2;
+        var baseline = Layout.BATTERY_LABEL_Y;
+        var top = baseline - Layout.SMALL_DIGIT_HEIGHT + (Layout.SMALL_DIGIT_HEIGHT - Layout.BATTERY_ICON_HEIGHT) / 2;
+        ink(dc, Palette.GREY_1);
+        dc.drawRectangle(x, top, Layout.BATTERY_ICON_WIDTH, Layout.BATTERY_ICON_HEIGHT);
+        dc.fillRectangle(x + Layout.BATTERY_ICON_WIDTH, top + (Layout.BATTERY_ICON_HEIGHT - Layout.BATTERY_NUB_HEIGHT) / 2, Layout.BATTERY_NUB_WIDTH, Layout.BATTERY_NUB_HEIGHT);
+        var fill = Layout.batteryFillWidth(percent);
+        if (fill > 0) {
+            ink(dc, Palette.batteryLit(percent));
+            dc.fillRectangle(x + 2, top + 2, fill, Layout.BATTERY_ICON_HEIGHT - 4);
+        }
+        text(dc, x + iconWidth + 4, baseline, _small, label, Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     // Date, clock with layered minutes and cuts, next sun event.

@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [0.8.0] - 2026-12-16
+
+### Changed
+
+- The battery label shows a battery icon drawn by the face (body with terminal nub, filled by the percent, red at 10 % or less) and the percent in the 11 px digits; it moves from baseline y 32 to y 40, clear of the clock (#45).
+
 ## [0.7.0] - 2026-12-16
 
 ### Changed

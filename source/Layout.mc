@@ -16,7 +16,13 @@ module Layout {
     const BATTERY_ARC_WIDTH = 7;
     const BATTERY_ARC_FROM_DEG = 318;
     const BATTERY_ARC_TO_DEG = 42;
-    const BATTERY_LABEL_Y = 32;
+    const BATTERY_LABEL_Y = 40; // spec 32 until 16 Dec 2026; lower and smaller, clear of the clock
+    // Battery icon: body with a 1 px outline and a 1 px gap around the fill, terminal nub on the right.
+    const BATTERY_ICON_WIDTH = 14;
+    const BATTERY_ICON_HEIGHT = 8;
+    const BATTERY_NUB_WIDTH = 2;
+    const BATTERY_NUB_HEIGHT = 4;
+    const BATTERY_FILL_MAX = 10; // BATTERY_ICON_WIDTH minus outline and gap on both sides
 
     // Time: date column, clock, sun column.
     const DATE_X = 45;
@@ -138,5 +144,11 @@ module Layout {
     function altitudeX(weatherEnd as Number) as Number {
         var after = weatherEnd + ALTITUDE_GAP;
         return after > ALTITUDE_X ? after : ALTITUDE_X;
+    }
+
+    // Width of the fill inside the battery icon, rounded; no value counts as empty.
+    function batteryFillWidth(percent as Number?) as Number {
+        var p = percent == null ? 0 : (percent < 0 ? 0 : (percent > 100 ? 100 : percent));
+        return (p * BATTERY_FILL_MAX + 50) / 100;
     }
 }

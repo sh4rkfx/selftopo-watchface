@@ -91,7 +91,7 @@ All values in the mock-up are example data.
 | Body | Mountain | Body Battery from 00:00 until now | x 27 to 234 spans 24 hours, y 199 to 127 spans 0 to 100 | Four bands of 25 points each, darkest at the bottom, with a light ridge line on top |
 | Body | Now marker | Current time and value on the mountain | Dot on the ridge at the current time, dashed line down to the base | White dot with a light ring |
 | Body | Time axis | Daylight bar and hour labels 6, 12 and 18 | Bar at y 202, labels on baseline y 213 | Night dark grey, daylight terracotta |
-| Body | Current values | Body Battery, pulse with a heart, stress | Icons at x 202, digits from x 221, baselines y 143, 165 and 186 | Body Battery larger and tinted, heart red |
+| Body | Current values | Body Battery, pulse with a heart, stress | Icons at x 202, digits from x 221, baselines y 143, 165 and 186 | Body Battery larger and tinted, heart filled and red |
 | Activity | Steps and calories | Icon and number each | Icons at x 74 and x 140, baseline y 233 | Icons terracotta, digits white |
 
 **Sizes.** Digit heights are 44 px for the clock, 15 px for the day and the sun time, 14 px for the Body Battery value and 11 px for all other numbers. Icons are 14 px. Text labels are about 9 px, which may prove too small on the watch.

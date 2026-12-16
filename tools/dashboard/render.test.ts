@@ -45,7 +45,7 @@ const cells = (html: string, tag: string): string[] =>
   );
 
 acTest(
-  "#8-AC1",
+  "#10-AC39",
   {
     given: "test records",
     when: "the dashboard is rendered",
@@ -72,7 +72,7 @@ acTest(
 );
 
 acTest(
-  "#8-AC2",
+  "#10-AC40",
   {
     given: "a passed and a failed record",
     when: "the dashboard is rendered",
@@ -86,7 +86,7 @@ acTest(
 );
 
 acTest(
-  "#8-AC3",
+  "#10-AC41",
   {
     given: "a run summary",
     when: "the dashboard is rendered",
@@ -109,7 +109,7 @@ acTest(
 );
 
 acTest(
-  "#8-AC4",
+  "#10-AC42",
   {
     given: "a record",
     when: "the dashboard is rendered",
@@ -123,7 +123,7 @@ acTest(
 );
 
 acTest(
-  "#8-AC5",
+  "#10-AC43",
   {
     given: "a title containing a script tag",
     when: "the dashboard is rendered",
@@ -142,7 +142,7 @@ acTest(
 );
 
 acTest(
-  "#8-AC6",
+  "#10-AC44",
   {
     given: "an actual result of 2,000 characters",
     when: "the dashboard is rendered",

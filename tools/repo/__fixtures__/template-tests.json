@@ -1,0 +1,287 @@
+[
+  {
+    "file": "docs/readme.test.ts",
+    "id": "#13-AC4",
+    "given": "the README"
+  },
+  {
+    "file": "docs/rule-texts.test.ts",
+    "id": "#6-AC1",
+    "given": "the repository"
+  },
+  {
+    "file": "docs/rule-texts.test.ts",
+    "id": "#6-AC2",
+    "given": "the repository"
+  },
+  {
+    "file": "docs/rule-texts.test.ts",
+    "id": "#6-AC3",
+    "given": "the pull request template"
+  },
+  {
+    "file": "docs/rule-texts.test.ts",
+    "id": "#6-AC4",
+    "given": "the story issue form"
+  },
+  {
+    "file": "docs/rule-texts.test.ts",
+    "id": "#6-AC5",
+    "given": "CLAUDE.md"
+  },
+  {
+    "file": "scripts/setup-repo.test.ts",
+    "id": "#12-AC1",
+    "given": "--dry-run and a list of areas"
+  },
+  {
+    "file": "scripts/setup-repo.test.ts",
+    "id": "#12-AC2",
+    "given": "--dry-run with a milestone and a project title"
+  },
+  {
+    "file": "scripts/setup-repo.test.ts",
+    "id": "#12-AC3",
+    "given": "--dry-run"
+  },
+  {
+    "file": "scripts/setup-repo.test.ts",
+    "id": "#12-AC4",
+    "given": "--dry-run"
+  },
+  {
+    "file": "scripts/setup-repo.test.ts",
+    "id": "#12-AC5",
+    "given": "--dry-run with and without PROJECT_READ_TOKEN in the environment"
+  },
+  {
+    "file": "scripts/setup-repo.test.ts",
+    "id": "#12-AC6",
+    "given": "no --repo argument"
+  },
+  {
+    "file": "scripts/setup-repo.test.ts",
+    "id": "#12-AC7",
+    "given": "--dry-run"
+  },
+  {
+    "file": "tools/checks/checks.test.ts",
+    "id": "#9-AC1",
+    "given": "records containing a skipped test"
+  },
+  {
+    "file": "tools/checks/checks.test.ts",
+    "id": "#9-AC2",
+    "given": "a coverage below the baseline"
+  },
+  {
+    "file": "tools/checks/checks.test.ts",
+    "id": "#9-AC3",
+    "given": "an issue body with acceptance-criterion IDs"
+  },
+  {
+    "file": "tools/checks/checks.test.ts",
+    "id": "#9-AC4",
+    "given": "acceptance-criterion IDs and test records"
+  },
+  {
+    "file": "tools/checks/checks.test.ts",
+    "id": "#9-AC5",
+    "given": "a pull request closing no story or two stories"
+  },
+  {
+    "file": "tools/checks/checks.test.ts",
+    "id": "#9-AC6",
+    "given": "a version not higher than main or without a changelog section referencing an issue"
+  },
+  {
+    "file": "tools/checks/checks.test.ts",
+    "id": "#9-AC7",
+    "given": "a pull request without assignee and milestone"
+  },
+  {
+    "file": "tools/checks/checks.test.ts",
+    "id": "#9-AC8",
+    "given": "a branch name without the story number as prefix"
+  },
+  {
+    "file": "tools/checks/run.test.ts",
+    "id": "#9-AC9",
+    "given": "a pull request that closes a story with three criteria, one of them only covered by a skipped test"
+  },
+  {
+    "file": "tools/checks/run.test.ts",
+    "id": "#9-AC10",
+    "given": "a coverage of 88.88 and a baseline"
+  },
+  {
+    "file": "tools/checks/run.test.ts",
+    "id": "#9-AC11",
+    "given": "a pull request whose project count cannot be read"
+  },
+  {
+    "file": "tools/checks/run.test.ts",
+    "id": "#9-AC12",
+    "given": "an unknown check name"
+  },
+  {
+    "file": "tools/checks/run.test.ts",
+    "id": "#9-AC13",
+    "given": "a gh command that answers with a pull request"
+  },
+  {
+    "file": "tools/checks/run.test.ts",
+    "id": "#9-AC17",
+    "given": "a gh command that answers with an issue"
+  },
+  {
+    "file": "tools/checks/run.test.ts",
+    "id": "#9-AC18",
+    "given": "a pull request in two projects"
+  },
+  {
+    "file": "tools/checks/run.test.ts",
+    "id": "#9-AC14",
+    "given": "a report with a skipped test"
+  },
+  {
+    "file": "tools/checks/run.test.ts",
+    "id": "#9-AC15",
+    "given": "a package version equal to the version on main"
+  },
+  {
+    "file": "tools/checks/run.test.ts",
+    "id": "#9-AC16",
+    "given": "a pull request whose branch does not start with the story number"
+  },
+  {
+    "file": "tools/ci/workflows.test.ts",
+    "id": "#10-AC1",
+    "given": "the CI workflow file"
+  },
+  {
+    "file": "tools/ci/workflows.test.ts",
+    "id": "#10-AC2",
+    "given": "the CI workflow file"
+  },
+  {
+    "file": "tools/ci/workflows.test.ts",
+    "id": "#10-AC3",
+    "given": "the tests job"
+  },
+  {
+    "file": "tools/ci/workflows.test.ts",
+    "id": "#10-AC4",
+    "given": "the pr-rules job"
+  },
+  {
+    "file": "tools/ci/workflows.test.ts",
+    "id": "#11-AC3",
+    "given": "the release workflow file"
+  },
+  {
+    "file": "tools/dashboard/cli.test.ts",
+    "id": "#8-AC7",
+    "given": "a report and a coverage summary"
+  },
+  {
+    "file": "tools/dashboard/render.test.ts",
+    "id": "#8-AC1",
+    "given": "test records"
+  },
+  {
+    "file": "tools/dashboard/render.test.ts",
+    "id": "#8-AC2",
+    "given": "a passed and a failed record"
+  },
+  {
+    "file": "tools/dashboard/render.test.ts",
+    "id": "#8-AC3",
+    "given": "a run summary"
+  },
+  {
+    "file": "tools/dashboard/render.test.ts",
+    "id": "#8-AC4",
+    "given": "a record"
+  },
+  {
+    "file": "tools/dashboard/render.test.ts",
+    "id": "#8-AC5",
+    "given": "a title containing a script tag"
+  },
+  {
+    "file": "tools/dashboard/render.test.ts",
+    "id": "#8-AC6",
+    "given": "an actual result of 2,000 characters"
+  },
+  {
+    "file": "tools/release/extract-changelog.test.ts",
+    "id": "#11-AC1",
+    "given": "a changelog with two version sections"
+  },
+  {
+    "file": "tools/release/extract-changelog.test.ts",
+    "id": "#11-AC2",
+    "given": "a changelog without the requested version"
+  },
+  {
+    "file": "tools/release/extract-changelog.test.ts",
+    "id": "#11-AC4",
+    "given": "a version argument"
+  },
+  {
+    "file": "tools/repo/ignore-rules.test.ts",
+    "id": "#20-AC1",
+    "given": "the ignore rules of the repository"
+  },
+  {
+    "file": "tools/repo/ignore-rules.test.ts",
+    "id": "#20-AC2",
+    "given": "the ignore rules of the repository"
+  },
+  {
+    "file": "tools/results/parse-title.test.ts",
+    "id": "#7-AC1",
+    "given": "a title in the grammar"
+  },
+  {
+    "file": "tools/results/parse-title.test.ts",
+    "id": "#7-AC2",
+    "given": "a title outside the grammar"
+  },
+  {
+    "file": "tools/results/read-vitest-report.test.ts",
+    "id": "#7-AC3",
+    "given": "a Vitest JSON report with a passed, a failed and a skipped test"
+  },
+  {
+    "file": "tools/results/read-vitest-report.test.ts",
+    "id": "#7-AC4",
+    "given": "a report containing a title outside the grammar"
+  },
+  {
+    "file": "tools/results/read-vitest-report.test.ts",
+    "id": "#7-AC5",
+    "given": "three records and a coverage summary"
+  },
+  {
+    "file": "tools/results/read-vitest-report.test.ts",
+    "id": "#7-AC6",
+    "given": "no records"
+  },
+  {
+    "file": "tools/testing/ac-test.test.ts",
+    "id": "#5-AC1",
+    "given": "an ID and a Given/When/Then spec"
+  },
+  {
+    "file": "tools/testing/ac-test.test.ts",
+    "id": "#5-AC2",
+    "given": "an ID without issue number"
+  },
+  {
+    "file": "tools/testing/ac-test.test.ts",
+    "id": "#5-AC3",
+    "given": "a spec part containing the separator"
+  }
+]

@@ -30,7 +30,7 @@ const commands = (output: string): string[] =>
     .map((line) => line.slice("DRY-RUN: ".length));
 
 acTest(
-  "#12-AC1",
+  "#10-AC8",
   {
     given: "--dry-run and a list of areas",
     when: "the script runs",
@@ -47,7 +47,7 @@ acTest(
 );
 
 acTest(
-  "#12-AC2",
+  "#10-AC9",
   {
     given: "--dry-run with a milestone and a project title",
     when: "the script runs",
@@ -61,7 +61,7 @@ acTest(
 );
 
 acTest(
-  "#12-AC3",
+  "#10-AC10",
   {
     given: "--dry-run",
     when: "the script runs",
@@ -96,7 +96,7 @@ acTest(
 );
 
 acTest(
-  "#12-AC4",
+  "#10-AC11",
   {
     given: "--dry-run",
     when: "the script runs",
@@ -110,7 +110,7 @@ acTest(
 );
 
 acTest(
-  "#12-AC5",
+  "#10-AC12",
   {
     given: "--dry-run with and without PROJECT_READ_TOKEN in the environment",
     when: "the script runs",
@@ -130,7 +130,7 @@ acTest(
 );
 
 acTest(
-  "#12-AC6",
+  "#10-AC13",
   {
     given: "no --repo argument",
     when: "the script runs",
@@ -144,7 +144,7 @@ acTest(
 );
 
 acTest(
-  "#12-AC7",
+  "#10-AC14",
   {
     given: "--dry-run",
     when: "the script runs",

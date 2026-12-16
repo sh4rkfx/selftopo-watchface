@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [0.1.1] - 2026-12-16
+
+### Fixed
+
+- The 57 tests inherited from the template carried issue IDs of the template repository, which collide with this repository's issues; they are renumbered to `#10-AC2` to `#10-AC58`, and a guard test keeps them there (#10).
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

@@ -5,7 +5,7 @@ import { acTest } from "../tools/testing/ac-test";
 const read = (path: string): string => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 acTest(
-  "#6-AC1",
+  "#10-AC3",
   {
     given: "the repository",
     when: "docs/definition-of-ready.md is read",
@@ -28,7 +28,7 @@ acTest(
 );
 
 acTest(
-  "#6-AC2",
+  "#10-AC4",
   {
     given: "the repository",
     when: "docs/definition-of-done.md is read",
@@ -58,7 +58,7 @@ acTest(
 );
 
 acTest(
-  "#6-AC3",
+  "#10-AC5",
   {
     given: "the pull request template",
     when: "it is read",
@@ -74,7 +74,7 @@ acTest(
 );
 
 acTest(
-  "#6-AC4",
+  "#10-AC6",
   {
     given: "the story issue form",
     when: "it is read",
@@ -88,7 +88,7 @@ acTest(
 );
 
 acTest(
-  "#6-AC5",
+  "#10-AC7",
   {
     given: "CLAUDE.md",
     when: "it is read",

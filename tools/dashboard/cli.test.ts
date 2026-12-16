@@ -33,7 +33,7 @@ const run = (report: string, out: string) =>
   );
 
 acTest(
-  "#8-AC7",
+  "#10-AC38",
   {
     given: "a report and a coverage summary",
     when: "the dashboard CLI runs",

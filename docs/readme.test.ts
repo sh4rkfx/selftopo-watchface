@@ -3,7 +3,7 @@ import { expect } from "vitest";
 import { acTest } from "../tools/testing/ac-test";
 
 acTest(
-  "#13-AC4",
+  "#10-AC2",
   {
     given: "the README",
     when: "it is read",

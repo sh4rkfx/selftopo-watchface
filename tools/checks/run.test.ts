@@ -65,7 +65,7 @@ function deps(overrides: Partial<CheckDeps> = {}): CheckDeps & { logged: string[
 }
 
 acTest(
-  "#9-AC9",
+  "#10-AC23",
   {
     given:
       "a pull request that closes a story with three criteria, one of them only covered by a skipped test",
@@ -81,7 +81,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC10",
+  "#10-AC24",
   {
     given: "a coverage of 88.88 and a baseline",
     when: "the coverage check runs with and without --update",
@@ -103,7 +103,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC11",
+  "#10-AC25",
   {
     given: "a pull request whose project count cannot be read",
     when: "the sidebar check runs",
@@ -121,7 +121,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC12",
+  "#10-AC26",
   {
     given: "an unknown check name",
     when: "the runner is called",
@@ -155,7 +155,7 @@ function withFakeGh(payload: unknown, fn: (args: () => string) => void): void {
 }
 
 acTest(
-  "#9-AC13",
+  "#10-AC27",
   {
     given: "a gh command that answers with a pull request",
     when: "the pull request is fetched",
@@ -183,7 +183,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC17",
+  "#10-AC28",
   {
     given: "a gh command that answers with an issue",
     when: "the issue body is fetched",
@@ -198,7 +198,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC18",
+  "#10-AC29",
   {
     given: "a pull request in two projects",
     when: "the project count is fetched with and without PROJECT_READ_TOKEN",
@@ -219,7 +219,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC14",
+  "#10-AC30",
   {
     given: "a report with a skipped test",
     when: "the skipped check runs",
@@ -233,7 +233,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC15",
+  "#10-AC31",
   {
     given: "a package version equal to the version on main",
     when: "the version check runs",
@@ -248,7 +248,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC16",
+  "#10-AC32",
   {
     given: "a pull request whose branch does not start with the story number",
     when: "the branch check runs",

@@ -24,7 +24,7 @@ const load = (name: string): Workflow =>
   ) as Workflow;
 
 acTest(
-  "#10-AC1",
+  "#10-AC33",
   {
     given: "the CI workflow file",
     when: "it is parsed",
@@ -41,7 +41,7 @@ acTest(
 );
 
 acTest(
-  "#10-AC2",
+  "#10-AC34",
   {
     given: "the CI workflow file",
     when: "it is parsed",
@@ -55,7 +55,7 @@ acTest(
 );
 
 acTest(
-  "#10-AC3",
+  "#10-AC35",
   {
     given: "the tests job",
     when: "it is parsed",
@@ -70,7 +70,7 @@ acTest(
 );
 
 acTest(
-  "#10-AC4",
+  "#10-AC36",
   {
     given: "the pr-rules job",
     when: "it is parsed",
@@ -82,7 +82,7 @@ acTest(
 );
 
 acTest(
-  "#11-AC3",
+  "#10-AC37",
   {
     given: "the release workflow file",
     when: "it is parsed",

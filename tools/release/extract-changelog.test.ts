@@ -18,7 +18,7 @@ const changelog = [
 ].join("\n");
 
 acTest(
-  "#11-AC1",
+  "#10-AC45",
   {
     given: "a changelog with two version sections",
     when: "one version is extracted",
@@ -31,7 +31,7 @@ acTest(
 );
 
 acTest(
-  "#11-AC2",
+  "#10-AC46",
   {
     given: "a changelog without the requested version",
     when: "that version is extracted",
@@ -43,7 +43,7 @@ acTest(
 );
 
 acTest(
-  "#11-AC4",
+  "#10-AC47",
   {
     given: "a version argument",
     when: "the release CLI runs in the repository root",

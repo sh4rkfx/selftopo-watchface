@@ -8,7 +8,7 @@ const fixture = (name: string): string =>
   fileURLToPath(new URL(`./__fixtures__/${name}`, import.meta.url));
 
 acTest(
-  "#7-AC3",
+  "#10-AC52",
   {
     given: "a Vitest JSON report with a passed, a failed and a skipped test",
     when: "it is read",
@@ -34,7 +34,7 @@ acTest(
 );
 
 acTest(
-  "#7-AC4",
+  "#10-AC53",
   {
     given: "a report containing a title outside the grammar",
     when: "it is read",
@@ -53,7 +53,7 @@ acTest(
 );
 
 acTest(
-  "#7-AC5",
+  "#10-AC54",
   {
     given: "three records and a coverage summary",
     when: "they are summarized",
@@ -75,7 +75,7 @@ acTest(
 );
 
 acTest(
-  "#7-AC6",
+  "#10-AC55",
   {
     given: "no records",
     when: "they are summarized",

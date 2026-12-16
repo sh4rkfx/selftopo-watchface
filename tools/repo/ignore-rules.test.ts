@@ -10,7 +10,7 @@ const isIgnored = (path: string): boolean =>
   spawnSync("git", ["check-ignore", "--no-index", "-q", path], { cwd: root }).status === 0;
 
 acTest(
-  "#20-AC1",
+  "#10-AC48",
   {
     given: "the ignore rules of the repository",
     when: "a source file under tools/dashboard/ is checked",
@@ -23,7 +23,7 @@ acTest(
 );
 
 acTest(
-  "#20-AC2",
+  "#10-AC49",
   {
     given: "the ignore rules of the repository",
     when: "the generated folders dashboard/, coverage/ and test-results/ at the root are checked",

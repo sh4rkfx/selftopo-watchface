@@ -20,7 +20,7 @@ const records = readVitestReport(
 );
 
 acTest(
-  "#9-AC1",
+  "#10-AC15",
   {
     given: "records containing a skipped test",
     when: "skipped tests are searched",
@@ -34,7 +34,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC2",
+  "#10-AC16",
   {
     given: "a coverage below the baseline",
     when: "coverage is checked",
@@ -50,7 +50,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC3",
+  "#10-AC17",
   {
     given: "an issue body with acceptance-criterion IDs",
     when: "IDs are extracted for that issue",
@@ -63,7 +63,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC4",
+  "#10-AC18",
   {
     given: "acceptance-criterion IDs and test records",
     when: "coverage of criteria is checked",
@@ -78,7 +78,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC5",
+  "#10-AC19",
   {
     given: "a pull request closing no story or two stories",
     when: "linked stories are checked",
@@ -93,7 +93,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC6",
+  "#10-AC20",
   {
     given: "a version not higher than main or without a changelog section referencing an issue",
     when: "the version is checked",
@@ -116,7 +116,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC7",
+  "#10-AC21",
   {
     given: "a pull request without assignee and milestone",
     when: "the sidebar is checked",
@@ -133,7 +133,7 @@ acTest(
 );
 
 acTest(
-  "#9-AC8",
+  "#10-AC22",
   {
     given: "a branch name without the story number as prefix",
     when: "the branch name is checked",

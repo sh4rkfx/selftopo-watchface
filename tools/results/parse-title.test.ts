@@ -3,7 +3,7 @@ import { acTest } from "../testing/ac-test";
 import { parseAcTitle } from "./parse-title";
 
 acTest(
-  "#7-AC1",
+  "#10-AC50",
   {
     given: "a title in the grammar",
     when: "it is parsed",
@@ -21,7 +21,7 @@ acTest(
 );
 
 acTest(
-  "#7-AC2",
+  "#10-AC51",
   { given: "a title outside the grammar", when: "it is parsed", then: "null is returned" },
   () => {
     expect(parseAcTitle("adds numbers")).toBeNull();

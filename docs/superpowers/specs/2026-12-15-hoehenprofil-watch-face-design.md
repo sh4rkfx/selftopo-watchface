@@ -82,7 +82,7 @@ All values in the mock-up are example data.
 | Group | Element | Shows | Position | Look |
 | --- | --- | --- | --- | --- |
 | Watch | Battery arc | One continuous arc, filled from its start by the battery percent, the rest empty | Arc of radius 121 around the centre, 7 thick, from 318° over the top to 42° | Filled part light grey, empty part dark grey |
-| Watch | Battery label | Battery icon and percent | Centred, baseline y 32 | White digits |
+| Watch | Battery label | Battery icon (body 14 × 8 with terminal nub, filled by the percent) and percent | Centred, baseline y 40, at least 4 px above the clock digits | Icon light grey with its fill red at 10 % or less, percent white in 11 px digits |
 | Time | Date | Weekday in a pill, day of month, month | Centred on x 45, baselines y 58, 80 and 92 | Pill dark petrol with mint text, day white, month grey |
 | Time | Clock | Hours and minutes | Centred on x 130, baseline y 90 | Hours white. Minutes in four mint shades, lightest on top. Three black cuts at y 57, 68 and 79 slice all digits into layers |
 | Time | Sun | Icon, time of the next sunrise or sunset, label | Centred on x 215, baselines y 80 and 92 | Icon terracotta, time white, label grey |

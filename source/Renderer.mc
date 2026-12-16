@@ -119,10 +119,13 @@ class Renderer {
     function drawActivity(dc as Graphics.Dc, data as FaceData) as Void {
         var separator = Rules.thousandsSeparator(System.getDeviceSettings().systemLanguage);
         var y = Layout.ACTIVITY_Y;
-        icon(dc, Layout.STEPS_X, y, Icons.glyph(Icons.ROLE_STEPS), Palette.TERRACOTTA);
-        text(dc, Layout.STEPS_X + ICON + 5, y, _medium, Rules.formatThousands(data.steps, separator), Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
-        icon(dc, Layout.CALORIES_X, y, Icons.glyph(Icons.ROLE_CALORIES), Palette.TERRACOTTA);
-        text(dc, Layout.CALORIES_X + ICON + 5, y, _medium, Rules.formatThousands(data.calories, separator), Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
+        var steps = Rules.formatThousands(data.steps, separator);
+        var calories = Rules.formatThousands(data.calories, separator);
+        var xs = Layout.activityPlaces(dc.getTextWidthInPixels(steps, _medium), dc.getTextWidthInPixels(calories, _medium));
+        icon(dc, xs[0], y, Icons.glyph(Icons.ROLE_STEPS), Palette.TERRACOTTA);
+        text(dc, xs[1], y, _medium, steps, Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
+        icon(dc, xs[2], y, Icons.glyph(Icons.ROLE_CALORIES), Palette.TERRACOTTA);
+        text(dc, xs[3], y, _medium, calories, Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     private function drawDate(dc as Graphics.Dc, data as FaceData) as Void {

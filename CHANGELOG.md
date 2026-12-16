@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [0.12.0] - 2026-12-16
+
+### Changed
+
+- Steps and calories are centred as a pair on x 130, placed from the widths of their numbers, instead of starting at the fixed x 74 and 140 (#53).
+
 ## [0.11.0] - 2026-12-16
 
 ### Changed

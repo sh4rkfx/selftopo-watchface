@@ -90,7 +90,7 @@ All values in the mock-up are example data.
 | Outside | Altitude | Mountain icon, altitude with unit | Icon at x 140, baseline y 113 | Unit smaller and grey |
 | Body | Mountain | Body Battery from 00:00 until now | x 27 to 234 spans 24 hours, y 199 to 127 spans 0 to 100 | Four bands of 25 points each, darkest at the bottom, with a light ridge line on top |
 | Body | Now marker | Current time and value on the mountain | Dot on the ridge at the current time, dashed line down to the base | White dot with a light ring |
-| Body | Time axis | Daylight bar and hour labels 6, 12 and 18 | Bar at y 202, labels on baseline y 213 | Night dark grey, daylight terracotta |
+| Body | Time axis | Daylight bar and hour labels 6, 12 and 18 | Bar from y 200, 4 px high, directly under the mountain; labels in 11 px digits on baseline y 216 | Night dark grey, daylight bright terracotta |
 | Body | Current values | Body Battery, pulse with a heart, stress | Icons at x 202, digits from x 221, baselines y 143, 165 and 186 | Body Battery larger and tinted, heart filled and red |
 | Activity | Steps and calories | Icon and number each | Icons at x 74 and x 140, baseline y 233 | Icons terracotta, digits white |
 
@@ -119,6 +119,7 @@ All values in the mock-up are example data.
 | Mountain bands, orange level, top to bottom | `#FFAA00`, `#FF5500`, `#AA5500`, `#550000` |
 | Mountain bands, red level, top to bottom | `#FF5555`, `#FF0000`, `#AA0000`, `#550000` |
 | Ridge line, bolt and Body Battery value per level (green, orange, red) | `#00FF00`, `#FFAA00`, `#FF0000` |
+| Time axis: night, daylight | `#555555`, `#FF5500` (brighter than the terracotta `#AA5500` of sun, steps and calories) |
 | Stress icon per level (rest, low, medium, high) | `#00AAFF`, `#FFFF00`, `#FFAA00`, `#FF0000` |
 | Bolt, Body Battery value and stress icon without a value | `#AAAAAA` |
 

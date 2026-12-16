@@ -1,6 +1,6 @@
 {
   "name": "selftopo-watchface",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "private": true,
   "description": "Selftopo Höhenprofil: a Connect IQ watch face for the Garmin fēnix 7",
   "type": "module",

@@ -37,8 +37,10 @@ module Layout {
     const OUTSIDE_Y = 113;
 
     // Body: time axis and vitals column.
-    const AXIS_BAR_Y = 202;
-    const AXIS_LABEL_Y = 213;
+    const AXIS_BAR_Y = 200; // spec 202: directly under the mountain so the 4 px bar clears the labels
+    const SMALL_DIGIT_HEIGHT = 11; // cap height of the digits11 font
+    const AXIS_BAR_HEIGHT = 4;
+    const AXIS_LABEL_Y = 216; // spec 213: hour labels in the 11 px digit font below the bar
     const VITALS_ICON_X = 202;
     const VITALS_VALUE_X = 221;
     const VITALS_Y = [143, 165, 186];

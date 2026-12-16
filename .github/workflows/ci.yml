@@ -63,6 +63,7 @@ jobs:
         # Builds with a throwaway key and runs Run No Evil in the simulator. The image
         # bundles the Connect IQ SDK and the device files; it is pinned by digest.
         run: |
+          set -euo pipefail
           mkdir -p test-results
           docker run --rm -v "$PWD:/app" -w /app \
             ghcr.io/matco/connectiq-tester@sha256:802009faf9d65f4c321c059038272e027a79b120cf932abbb00856ae7cc4204f \

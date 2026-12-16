@@ -30,3 +30,18 @@ acTest(
     expect(monkeyC).toContain("test-results/ciq.txt");
   },
 );
+
+acTest(
+  "#18-AC1",
+  {
+    given: "the CI workflow",
+    when: "the Monkey C test step is read",
+    then: "it runs in a shell with pipefail",
+  },
+  () => {
+    const step = (ci.jobs.tests?.steps ?? []).find(
+      (s) => s.name === "Monkey C unit tests on fenix7",
+    );
+    expect(step?.run).toMatch(/^set -[a-z]*o pipefail/m);
+  },
+);

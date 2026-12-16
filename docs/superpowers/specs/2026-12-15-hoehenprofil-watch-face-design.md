@@ -81,7 +81,7 @@ All values in the mock-up are example data.
 
 | Group | Element | Shows | Position | Look |
 | --- | --- | --- | --- | --- |
-| Watch | Battery arc | One continuous arc, filled from its start by the battery percent, the rest empty | Arc of radius 121 around the centre, 7 thick, from 318° over the top to 42° | Filled part light grey, empty part dark grey |
+| Watch | Battery arc | One continuous, anti-aliased arc, filled from its start by the battery percent, the rest empty | Arc of radius 121 around the centre, 7 thick, from 318° over the top to 42° | Filled part light grey, empty part dark grey |
 | Watch | Battery label | Battery icon (body 14 × 8 with terminal nub, filled by the percent) and percent | Centred, baseline y 40, at least 4 px above the clock digits | Icon light grey with its fill red at 10 % or less, percent white in 11 px digits |
 | Time | Date | Weekday in a pill, day of month, month | Centred on x 45, baselines y 64, 86 and 98 | Pill dark petrol with mint text, day white, month grey |
 | Time | Clock | Hours and minutes | Centred on x 130, baseline y 90 | Hours white, minutes and colon in one solid mint tone; no cut lines (changed from four layered shades and three black cuts on 16 Dec 2026) |

@@ -40,6 +40,7 @@ class Renderer {
         var fillEnd = toArcDegrees(arc[1]);
         var to = toArcDegrees(arc[2]);
         dc.setPenWidth(Layout.BATTERY_ARC_WIDTH);
+        smoothing(dc, true);
         if (fillEnd != to) {
             ink(dc, Palette.GREY_4);
             dc.drawArc(CENTRE, CENTRE, Layout.BATTERY_ARC_RADIUS, Graphics.ARC_CLOCKWISE, fillEnd, to);
@@ -48,6 +49,7 @@ class Renderer {
             ink(dc, Palette.batteryLit(data.batteryPercent));
             dc.drawArc(CENTRE, CENTRE, Layout.BATTERY_ARC_RADIUS, Graphics.ARC_CLOCKWISE, from, fillEnd);
         }
+        smoothing(dc, false);
         dc.setPenWidth(1);
 
         drawBatteryLabel(dc, data.batteryPercent);
@@ -225,6 +227,16 @@ class Renderer {
         for (var hour = 6; hour <= 18; hour += 6) {
             text(dc, Layout.timeToX(hour * 3600), Layout.AXIS_LABEL_Y, _small, hour.toString(), Palette.GREY_3, Graphics.TEXT_JUSTIFY_CENTER);
         }
+    }
+
+    // Switches anti-aliasing on or off where the drawing surface supports it (fēnix 7: API 3.2.0)
+    // and returns whether it is on now.
+    static function smoothing(dc as Object, on as Boolean) as Boolean {
+        if (dc has :setAntiAlias) {
+            (dc as Graphics.Dc).setAntiAlias(on);
+            return on;
+        }
+        return false;
     }
 
     // Compass degrees (0 at the top, clockwise) to drawArc degrees (0 at three o'clock,

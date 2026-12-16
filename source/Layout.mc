@@ -27,7 +27,7 @@ module Layout {
     const CLOCK_X = 130;
     const CLOCK_Y = 90;
     const CUT_LINES = [57, 68, 79];
-    const SUN_X = 220; // spec 215, moved right so wide system-font digits clear the clock
+    const SUN_X = 215;
     const SUN_TIME_Y = 80;
     const SUN_LABEL_Y = 92;
 

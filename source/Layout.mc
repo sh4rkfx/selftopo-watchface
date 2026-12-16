@@ -131,4 +131,13 @@ module Layout {
     function clampDay(seconds as Number) as Number {
         return seconds < 0 ? 0 : (seconds > SECONDS_PER_DAY ? SECONDS_PER_DAY : seconds);
     }
+
+    // Left edge of the altitude group: its layout position, or ALTITUDE_GAP after the weather
+    // text when wide temperatures (Fahrenheit, below zero) reach further.
+    const ALTITUDE_GAP = 6;
+
+    function altitudeX(weatherEnd as Number) as Number {
+        var after = weatherEnd + ALTITUDE_GAP;
+        return after > ALTITUDE_X ? after : ALTITUDE_X;
+    }
 }

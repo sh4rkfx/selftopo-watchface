@@ -69,10 +69,11 @@ class Renderer {
             icon(dc, Layout.WEATHER_X, y, Icons.weatherGlyph(weather), Palette.GREY_2);
         }
         var x = textRun(dc, Layout.WEATHER_X + ICON + 5, y, _medium, Rules.dash(data.temperature) + "°", Palette.WHITE);
-        textRun(dc, x + 4, y, _small, Rules.dash(data.temperatureLow) + "°", Palette.GREY_3);
+        x = textRun(dc, x + 4, y, _small, Rules.dash(data.temperatureLow) + "°", Palette.GREY_3);
 
-        icon(dc, Layout.ALTITUDE_X, y, Icons.glyph(Icons.ROLE_MOUNTAIN), Palette.GREY_2);
-        x = textRun(dc, Layout.ALTITUDE_X + ICON + 5, y, _medium, Rules.dash(data.altitude), Palette.WHITE);
+        var altitudeX = Layout.altitudeX(x);
+        icon(dc, altitudeX, y, Icons.glyph(Icons.ROLE_MOUNTAIN), Palette.GREY_2);
+        x = textRun(dc, altitudeX + ICON + 5, y, _medium, Rules.dash(data.altitude), Palette.WHITE);
         textRun(dc, x + 3, y, FONT_LABEL, data.altitudeStatute ? "ft" : "m", Palette.GREY_3);
     }
 

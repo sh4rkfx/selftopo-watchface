@@ -66,3 +66,17 @@ function nowMarkerEmpty(logger as Test.Logger) as Boolean {
     Test.assert(Layout.nowMarker([]) == null);
     return true;
 }
+
+// #32-AC1 | Given weather text that ends at x 120 | When the altitude group is placed | Then its icon starts at the layout position x 140
+(:test)
+function altitudeKeepsItsPlace(logger as Test.Logger) as Boolean {
+    Test.assertMessage(Layout.altitudeX(120) == 140, "got " + Layout.altitudeX(120));
+    return true;
+}
+
+// #32-AC2 | Given weather text that ends at x 141, as with -12° and a low of -15° | When the altitude group is placed | Then its icon starts at x 147, 6 px after the weather
+(:test)
+function altitudeMovesAfterWideWeather(logger as Test.Logger) as Boolean {
+    Test.assertMessage(Layout.altitudeX(141) == 147, "got " + Layout.altitudeX(141));
+    return true;
+}

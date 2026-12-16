@@ -79,6 +79,10 @@ func iconFont(_ cg: CGFont, cell: Int, icons: [[(String, CGFloat, CGFloat, CGFlo
                     drawSunEvent(ctx, cell: cell, rising: name == "@sunrise")
                     continue
                 }
+                if name == "@heart" {
+                    drawHeart(ctx, cell: cell)
+                    continue
+                }
                 let glyph = cg.getGlyphWithGlyphName(name: name as CFString)
                 guard glyph != 0 else { fatalError("missing icon \(name)") }
                 let size = CGFloat(cell) * scale
@@ -132,6 +136,21 @@ func crisp(_ image: CGImage, cut: UInt8 = 115) -> CGImage {
 
 func crisp(_ glyphs: [Glyph]) -> [Glyph] {
     glyphs.map { Glyph(id: $0.id, image: crisp($0.image), xoffset: $0.xoffset, yoffset: $0.yoffset, xadvance: $0.xadvance) }
+}
+
+// A filled heart in a 14 px cell (y up): two circles on top of a point. Tabler's heart is an
+// outline only.
+func drawHeart(_ ctx: CGContext, cell: Int) {
+    let c = CGFloat(cell)
+    let r = c * 0.25
+    ctx.addEllipse(in: CGRect(x: c * 0.29 - r, y: c * 0.66 - r, width: 2 * r, height: 2 * r))
+    ctx.addEllipse(in: CGRect(x: c * 0.71 - r, y: c * 0.66 - r, width: 2 * r, height: 2 * r))
+    ctx.fillPath()
+    ctx.move(to: CGPoint(x: c * 0.06, y: c * 0.6))
+    ctx.addLine(to: CGPoint(x: c * 0.94, y: c * 0.6))
+    ctx.addLine(to: CGPoint(x: c * 0.5, y: c * 0.08))
+    ctx.closePath()
+    ctx.fillPath()
 }
 
 // Packs the glyphs into one row-wrapped atlas and writes name.png and name.fnt.
@@ -193,12 +212,12 @@ for (name, cap) in [("digits44", 44), ("digits15", 15), ("digits11", 11)] {
 // G steps, H calories, I heart, J–P the weather icons clear … fog.
 let one: (String) -> [(String, CGFloat, CGFloat, CGFloat)] = { [($0, 1.0, 0, 0)] }
 let icons: [[(String, CGFloat, CGFloat, CGFloat)]] = [
-    // Sunrise and sunset are drawn as paths (drawSunEvent). Rain, snow and
+    // Sunrise, sunset and the filled heart are drawn as paths. Rain, snow and
     // storm use single symbols because the drops of the cloud variants merge at this size.
     one("battery"),
     [("@sunrise", 1, 0, 0)],
     [("@sunset", 1, 0, 0)],
-    one("mountain"), one("bolt"), one("brain"), one("walk"), one("flame"), one("heart"),
+    one("mountain"), one("bolt"), one("brain"), one("walk"), one("flame"), [("@heart", 1, 0, 0)],
     one("sun"),
     [("sun", 0.6, 0.2, -0.2), ("cloud", 0.85, -0.08, 0.1)],
     one("cloud"), one("droplets"), one("snowflake"), one("cloud-bolt"), one("mist"),

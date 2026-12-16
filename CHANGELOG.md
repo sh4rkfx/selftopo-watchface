@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [0.6.5] - 2026-12-16
+
+### Fixed
+
+- The daylight span on the time axis stands out: a brighter terracotta `#FF5500` against the grey night and 4 px instead of 3 px high; the bar sits directly under the mountain and the hour labels use the 11 px digit font below it (#41).
+
 ## [0.6.4] - 2026-12-16
 
 ### Fixed

@@ -18,6 +18,11 @@ module Palette {
     const TERRACOTTA = 0xC97B4A;
     const HEART = 0xE24B4A;
 
+    // Time axis: daylight span and night. Daylight is a brighter terracotta than the icons, so it
+    // stands out from the grey night on the reflective display.
+    const DAYLIGHT = 0xFF5500;
+    const NIGHT = GREY_4;
+
     // State colours for stress.
     const BLUE = 0x3B8FD9;
     const YELLOW = 0xE8C547;

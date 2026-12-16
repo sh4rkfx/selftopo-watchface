@@ -205,17 +205,18 @@ class Renderer {
 
     private function drawAxis(dc as Graphics.Dc, data as FaceData) as Void {
         var y = Layout.AXIS_BAR_Y;
-        ink(dc, Palette.GREY_4);
-        dc.fillRectangle(Layout.CHART_X0, y, Layout.CHART_X1 - Layout.CHART_X0, 3);
+        var height = Layout.AXIS_BAR_HEIGHT;
+        ink(dc, Palette.NIGHT);
+        dc.fillRectangle(Layout.CHART_X0, y, Layout.CHART_X1 - Layout.CHART_X0, height);
         if (data.midnight != null) {
             var bar = Layout.daylightBar(data.sunriseToday, data.sunsetToday, data.midnight as Number);
             if (bar != null) {
-                ink(dc, Palette.TERRACOTTA);
-                dc.fillRectangle(bar[0], y, bar[1] - bar[0], 3);
+                ink(dc, Palette.DAYLIGHT);
+                dc.fillRectangle(bar[0], y, bar[1] - bar[0], height);
             }
         }
         for (var hour = 6; hour <= 18; hour += 6) {
-            text(dc, Layout.timeToX(hour * 3600), Layout.AXIS_LABEL_Y, FONT_LABEL, hour.toString(), Palette.GREY_3, Graphics.TEXT_JUSTIFY_CENTER);
+            text(dc, Layout.timeToX(hour * 3600), Layout.AXIS_LABEL_Y, _small, hour.toString(), Palette.GREY_3, Graphics.TEXT_JUSTIFY_CENTER);
         }
     }
 

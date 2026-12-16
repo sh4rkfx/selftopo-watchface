@@ -68,3 +68,33 @@ function ridgeColoursSaturated(logger as Test.Logger) as Boolean {
     }
     return true;
 }
+
+// #41-AC1 | Given the daylight and night colours of the time axis | When they are mapped with Palette.device | Then daylight has one channel at 0xFF and one at 0x00, night is grey, and daylight is brighter by at least 200 (brightness 2 × red + 7 × green + blue)
+(:test)
+function daylightStandsOut(logger as Test.Logger) as Boolean {
+    var day = Palette.device(Palette.DAYLIGHT);
+    var night = Palette.device(Palette.NIGHT);
+    var dayFull = channel(day, 16) == 0xFF || channel(day, 8) == 0xFF || channel(day, 0) == 0xFF;
+    var dayNone = channel(day, 16) == 0 || channel(day, 8) == 0 || channel(day, 0) == 0;
+    Test.assertMessage(dayFull && dayNone, "daylight " + day.format("%06X"));
+    Test.assertMessage(channel(night, 16) == channel(night, 8) && channel(night, 8) == channel(night, 0), "night " + night.format("%06X"));
+    Test.assertMessage(brightness(day) - brightness(night) >= 200, "difference " + (brightness(day) - brightness(night)));
+    return true;
+}
+
+// #41-AC2 | Given the time axis | When its bar height is read | Then it is 4 px
+(:test)
+function axisBarHeight(logger as Test.Logger) as Boolean {
+    Test.assert(Layout.AXIS_BAR_HEIGHT == 4);
+    return true;
+}
+
+// #41-AC3 | Given the time axis with the hour labels in the 11 px digit font | When bar and labels are placed | Then the labels' digits start at least 1 px below the bar and end at least 2 px above the top of the steps and calories digits (y 218)
+(:test)
+function hourLabelsClearTheBar(logger as Test.Logger) as Boolean {
+    var labelTop = Layout.AXIS_LABEL_Y - Layout.SMALL_DIGIT_HEIGHT;
+    var barBottom = Layout.AXIS_BAR_Y + Layout.AXIS_BAR_HEIGHT - 1;
+    Test.assertMessage(labelTop - barBottom >= 2, "label top " + labelTop + ", bar bottom " + barBottom);
+    Test.assertMessage(Layout.ACTIVITY_Y - 15 - Layout.AXIS_LABEL_Y >= 2, "labels end at " + Layout.AXIS_LABEL_Y);
+    return true;
+}

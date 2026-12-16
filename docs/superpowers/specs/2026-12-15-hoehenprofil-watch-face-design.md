@@ -111,6 +111,15 @@ All values in the mock-up are example data.
 | Ridge line and Body Battery value | `#C0DD97` |
 | State icons (good) | `#97C459` |
 
+**Colours on the device.** The fēnix 7 shows 64 colours, each channel 0x00, 0x55, 0xAA or 0xFF. Its reflective display shows mixed tones dull and light pastels almost white (photo check on 16 Dec 2026), so the colours that carry meaning are saturated. `Palette.device` maps the mock-up colours above to these values; colours not listed are rounded per channel.
+
+| Role | On the device |
+| --- | --- |
+| Mountain bands, green level, top to bottom | `#AAFF00`, `#00FF00`, `#00AA00`, `#005500` |
+| Mountain bands, orange level, top to bottom | `#FFAA00`, `#FF5500`, `#AA5500`, `#550000` |
+| Mountain bands, red level, top to bottom | `#FF5555`, `#FF0000`, `#AA0000`, `#550000` |
+| Ridge line, bolt and Body Battery value per level (green, orange, red) | `#00FF00`, `#FFAA00`, `#FF0000` |
+
 ## Data sources
 
 Every value is read on the watch on each redraw, through one provider module. Entries marked "verify" come from memory and must be checked against the API docs.

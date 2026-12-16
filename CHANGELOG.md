@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [0.6.2] - 2026-12-16
+
+### Fixed
+
+- The mountain bands of all three levels and the ridge line use saturated device colours that get darker from top to bottom; on the watch the green bands showed grey, teal and purple and the ridge looked white. The spec lists the device colours (#35).
+
 ## [0.6.1] - 2026-12-16
 
 ### Fixed

@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [0.9.0] - 2026-12-16
+
+### Changed
+
+- The date (left) and the next sun event (right) sit 6 px lower: date on baselines y 64, 86 and 98, sun icon ending at y 66 and time and label on y 86 and 98. The weather and altitude row moves from y 113 to y 118 so the sun label stays clear of it (#47).
+
 ## [0.8.0] - 2026-12-16
 
 ### Changed

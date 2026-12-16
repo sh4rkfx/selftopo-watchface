@@ -83,11 +83,11 @@ All values in the mock-up are example data.
 | --- | --- | --- | --- | --- |
 | Watch | Battery arc | One continuous arc, filled from its start by the battery percent, the rest empty | Arc of radius 121 around the centre, 7 thick, from 318° over the top to 42° | Filled part light grey, empty part dark grey |
 | Watch | Battery label | Battery icon (body 14 × 8 with terminal nub, filled by the percent) and percent | Centred, baseline y 40, at least 4 px above the clock digits | Icon light grey with its fill red at 10 % or less, percent white in 11 px digits |
-| Time | Date | Weekday in a pill, day of month, month | Centred on x 45, baselines y 58, 80 and 92 | Pill dark petrol with mint text, day white, month grey |
+| Time | Date | Weekday in a pill, day of month, month | Centred on x 45, baselines y 64, 86 and 98 | Pill dark petrol with mint text, day white, month grey |
 | Time | Clock | Hours and minutes | Centred on x 130, baseline y 90 | Hours white. Minutes in four mint shades, lightest on top. Three black cuts at y 57, 68 and 79 slice all digits into layers |
-| Time | Sun | Icon, time of the next sunrise or sunset, label | Centred on x 215, baselines y 80 and 92 | Icon terracotta, time white, label grey |
-| Outside | Weather | Condition icon, current temperature, today's low | Icon at x 74, baseline y 113 | Low temperature smaller and grey |
-| Outside | Altitude | Mountain icon, altitude with unit | Icon at x 140, baseline y 113 | Unit smaller and grey |
+| Time | Sun | Icon, time of the next sunrise or sunset, label | Centred on x 215, icon ending at y 66, baselines y 86 and 98 | Icon terracotta, time white, label grey |
+| Outside | Weather | Condition icon, current temperature, today's low | Icon at x 74, baseline y 118 | Low temperature smaller and grey |
+| Outside | Altitude | Mountain icon, altitude with unit | Icon at x 140, baseline y 118; moves right to stay 6 px after wide temperatures | Unit smaller and grey |
 | Body | Mountain | Body Battery from 00:00 until now | x 27 to 234 spans 24 hours, y 199 to 127 spans 0 to 100 | Four bands of 25 points each, darkest at the bottom, with a light ridge line on top |
 | Body | Now marker | Current time and value on the mountain | Dot on the ridge at the current time, dashed line down to the base | White dot with a light ring |
 | Body | Time axis | Daylight bar and hour labels 6, 12 and 18 | Bar from y 200, 4 px high, directly under the mountain; labels in 11 px digits on baseline y 216 | Night dark grey, daylight bright terracotta |

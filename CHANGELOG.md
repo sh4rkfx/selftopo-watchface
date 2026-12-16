@@ -6,6 +6,18 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [0.4.0] - 2026-12-16
+
+### Added
+
+- `DataProvider` and `FaceData`: one snapshot per update with time, date, battery, weather, sun times, altitude, Body Battery and its half-hour history, pulse, stress, steps and calories; each source is guarded, a missing one only leaves its own field empty (#22).
+- Rules for the newest valid sensor sample, temperature and altitude in the device's units, and sun times from the complications (#22).
+- Permissions `SensorHistory` and `ComplicationSubscriber`; the face still needs no position permission (#22).
+
+### Changed
+
+- Until the renderer exists, the face prints the snapshot as text (#22).
+
 ## [0.3.0] - 2026-12-16
 
 ### Added

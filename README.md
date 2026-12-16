@@ -2,7 +2,7 @@
 
 **Selftopo Höhenprofil** is a Connect IQ watch face for the Garmin fēnix 7. It draws the day's Body Battery as a mountain profile, with time, date, sun, weather, altitude, vitals, steps and calories around it. Everything is read on the watch; the face works offline.
 
-Status: version 0.3.0 has the tested rules for levels, battery segments, sun event and formats, the colour palette, the half-hour Body Battery history and the face geometry; the face itself still shows the time on black. The design is in [the spec](docs/superpowers/specs/2026-12-15-hoehenprofil-watch-face-design.md), the steps in [the plan](docs/superpowers/plans/2026-12-15-hoehenprofil-watch-face.md), and the target look in [the mock-up](docs/mockup/selftopo-watchface-mock.png).
+Status: version 0.4.0 reads every value from the watch into one snapshot and prints it as text; the drawn face follows. The face asks for the permissions `SensorHistory` (Body Battery, stress and pulse history) and `ComplicationSubscriber` (battery, sunrise, sunset, altitude); it uses no position permission. The design is in [the spec](docs/superpowers/specs/2026-12-15-hoehenprofil-watch-face-design.md), the steps in [the plan](docs/superpowers/plans/2026-12-15-hoehenprofil-watch-face.md), and the target look in [the mock-up](docs/mockup/selftopo-watchface-mock.png).
 
 The repository was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template). Its rules apply here: see the sections from "What the template enforces" on.
 

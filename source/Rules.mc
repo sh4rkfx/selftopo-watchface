@@ -1,4 +1,6 @@
 import Toybox.Lang;
+import Toybox.Math;
+import Toybox.System;
 
 // Pure rules of the face: levels, battery segments, the next sun event and formats.
 module Rules {
@@ -109,5 +111,55 @@ module Rules {
     // The value as text, or a dash when missing.
     function dash(v as Number?) as String {
         return v == null ? DASH : v.toString();
+    }
+    // A Number, Float, Long or Double rounded to a whole Number; null stays null.
+    function toNumber(v as Numeric?) as Number? {
+        if (v == null) {
+            return null;
+        }
+        if (v instanceof Number) {
+            return v;
+        }
+        return Math.round(v.toFloat()).toNumber();
+    }
+
+    // The newest valid value of newest-first samples [[epochSeconds, value?], …]: null and values
+    // outside 0–100 are skipped, the result is rounded.
+    function newestValid(samples as Array<Array>) as Number? {
+        for (var i = 0; i < samples.size(); i++) {
+            var value = sanitize(toNumber(samples[i][1] as Numeric?));
+            if (value != null) {
+                return value;
+            }
+        }
+        return null;
+    }
+
+    // Celsius to the device's temperature unit, rounded.
+    function temperatureFor(celsius as Numeric?, units as System.UnitsSystem) as Number? {
+        if (celsius == null) {
+            return null;
+        }
+        if (units == System.UNIT_STATUTE) {
+            return toNumber(celsius.toFloat() * 9.0 / 5.0 + 32.0);
+        }
+        return toNumber(celsius);
+    }
+
+    // Meters to the device's elevation unit, rounded.
+    function altitudeFor(meters as Numeric?, units as System.UnitsSystem) as Number? {
+        if (meters == null) {
+            return null;
+        }
+        if (units == System.UNIT_STATUTE) {
+            return toNumber(meters.toFloat() * 3.28084);
+        }
+        return toNumber(meters);
+    }
+
+    // A sun complication value (seconds since local midnight) as epoch seconds on the day that
+    // starts at midnight.
+    function sunTime(secondsSinceMidnight as Number?, midnight as Number) as Number? {
+        return secondsSinceMidnight == null ? null : midnight + secondsSinceMidnight;
     }
 }

@@ -9,22 +9,27 @@ const T_RISE_TOMORROW = T_MIDNIGHT + 86400 + 7 * 3600 + 42 * 60;
 
 function assertSunEvent(event as Array?, time as Number, isSunrise as Boolean) as Void {
     Test.assert(event != null);
-    Test.assertEqual((event as Array)[0], time);
-    Test.assertEqual((event as Array)[1], isSunrise);
+    Test.assertMessage(((event as Array)[0] as Number) == time, "unexpected sun event time");
+    Test.assertMessage(((event as Array)[1] as Boolean) == isSunrise, "unexpected sun event kind");
+}
+
+// Compares nullable values, which Test.assertEqual does not accept under strict type checking.
+function assertSame(actual as Object?, expected as Object?) as Void {
+    Test.assertMessage(actual == expected, "expected " + expected + ", got " + actual);
 }
 
 // #14-AC1 | Given Body Battery values 0, 4, 25, 26, 50, 51, 75, 76 and 100 | When their level is computed | Then each gets the level of its range
 (:test)
 function bodyBatteryLevelBoundaries(logger as Test.Logger) as Boolean {
-    Test.assertEqual(Rules.bodyBatteryLevel(0), Rules.LEVEL_1);
-    Test.assertEqual(Rules.bodyBatteryLevel(4), Rules.LEVEL_1);
-    Test.assertEqual(Rules.bodyBatteryLevel(25), Rules.LEVEL_1);
-    Test.assertEqual(Rules.bodyBatteryLevel(26), Rules.LEVEL_2);
-    Test.assertEqual(Rules.bodyBatteryLevel(50), Rules.LEVEL_2);
-    Test.assertEqual(Rules.bodyBatteryLevel(51), Rules.LEVEL_3);
-    Test.assertEqual(Rules.bodyBatteryLevel(75), Rules.LEVEL_3);
-    Test.assertEqual(Rules.bodyBatteryLevel(76), Rules.LEVEL_4);
-    Test.assertEqual(Rules.bodyBatteryLevel(100), Rules.LEVEL_4);
+    assertSame(Rules.bodyBatteryLevel(0), Rules.LEVEL_1);
+    assertSame(Rules.bodyBatteryLevel(4), Rules.LEVEL_1);
+    assertSame(Rules.bodyBatteryLevel(25), Rules.LEVEL_1);
+    assertSame(Rules.bodyBatteryLevel(26), Rules.LEVEL_2);
+    assertSame(Rules.bodyBatteryLevel(50), Rules.LEVEL_2);
+    assertSame(Rules.bodyBatteryLevel(51), Rules.LEVEL_3);
+    assertSame(Rules.bodyBatteryLevel(75), Rules.LEVEL_3);
+    assertSame(Rules.bodyBatteryLevel(76), Rules.LEVEL_4);
+    assertSame(Rules.bodyBatteryLevel(100), Rules.LEVEL_4);
     return true;
 }
 
@@ -36,22 +41,22 @@ function bodyBatteryLevelOutOfRange(logger as Test.Logger) as Boolean {
     Test.assert(Rules.bodyBatteryLevel(101) == null);
     Test.assert(Rules.sanitize(-1) == null);
     Test.assert(Rules.sanitize(101) == null);
-    Test.assertEqual(Rules.sanitize(0), 0);
-    Test.assertEqual(Rules.sanitize(100), 100);
+    assertSame(Rules.sanitize(0), 0);
+    assertSame(Rules.sanitize(100), 100);
     return true;
 }
 
 // #14-AC3 | Given stress values 0, 25, 26, 50, 51, 75, 76 and 100 | When their level is computed | Then each gets the level of its range
 (:test)
 function stressLevelBoundaries(logger as Test.Logger) as Boolean {
-    Test.assertEqual(Rules.stressLevel(0), Rules.LEVEL_1);
-    Test.assertEqual(Rules.stressLevel(25), Rules.LEVEL_1);
-    Test.assertEqual(Rules.stressLevel(26), Rules.LEVEL_2);
-    Test.assertEqual(Rules.stressLevel(50), Rules.LEVEL_2);
-    Test.assertEqual(Rules.stressLevel(51), Rules.LEVEL_3);
-    Test.assertEqual(Rules.stressLevel(75), Rules.LEVEL_3);
-    Test.assertEqual(Rules.stressLevel(76), Rules.LEVEL_4);
-    Test.assertEqual(Rules.stressLevel(100), Rules.LEVEL_4);
+    assertSame(Rules.stressLevel(0), Rules.LEVEL_1);
+    assertSame(Rules.stressLevel(25), Rules.LEVEL_1);
+    assertSame(Rules.stressLevel(26), Rules.LEVEL_2);
+    assertSame(Rules.stressLevel(50), Rules.LEVEL_2);
+    assertSame(Rules.stressLevel(51), Rules.LEVEL_3);
+    assertSame(Rules.stressLevel(75), Rules.LEVEL_3);
+    assertSame(Rules.stressLevel(76), Rules.LEVEL_4);
+    assertSame(Rules.stressLevel(100), Rules.LEVEL_4);
     return true;
 }
 

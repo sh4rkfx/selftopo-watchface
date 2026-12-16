@@ -13,6 +13,10 @@ The project was created from [sh4rkfx/project-template](https://github.com/sh4rk
 - `Rules` module: Body Battery and stress levels with Garmin's thresholds, values outside 0–100 ignored, lit watch battery segments (36) and the critical state at 10 % or less, the next sun event, clock in 12/24-hour format with two hour digits, thousands separator and the dash for missing values (#14).
 - `Palette` module: mock-up colours, mountain bands and accent per Body Battery state (green, orange, red) and stress colours (#14).
 
+### Changed
+
+- `scripts/ciq.sh` compiles with strict type checking (`-l 3`), as the CI image does, so local runs catch the same type errors (#14).
+
 ## [0.1.1] - 2026-12-16
 
 ### Fixed

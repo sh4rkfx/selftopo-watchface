@@ -19,7 +19,7 @@ Builds, unit tests and the simulator run locally with **Connect IQ SDK 9.3.1** a
    openssl pkcs8 -topk8 -inform PEM -outform DER -in ~/.ciq/developer_key.pem -out ~/.ciq/developer_key.der -nocrypt
    ```
 
-3. Use the scripts. `CIQ_SDK` and `CIQ_KEY` override the SDK folder and the key.
+3. Use the scripts. `CIQ_SDK` and `CIQ_KEY` override the SDK folder and the key. Both build and tests compile with strict type checking (`-l 3`), as CI does.
 
 | Command              | What it does                                                                    |
 | -------------------- | ------------------------------------------------------------------------------- |

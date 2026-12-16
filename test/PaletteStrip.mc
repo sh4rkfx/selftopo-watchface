@@ -10,7 +10,7 @@ module PaletteStrip {
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
         var rows = [
-            ["MIN", Palette.MINUTES],
+            ["MIN", [Palette.MINUTE, Palette.PILL_TEXT, Palette.PILL, Palette.WHITE]],
             ["GRN", Palette.BANDS_GREEN],
             ["ORG", Palette.BANDS_ORANGE],
             ["RED", Palette.BANDS_RED],

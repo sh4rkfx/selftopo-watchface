@@ -16,36 +16,41 @@ module Layout {
     const BATTERY_ARC_WIDTH = 7;
     const BATTERY_ARC_FROM_DEG = 318;
     const BATTERY_ARC_TO_DEG = 42;
-    const BATTERY_ARC_SEGMENTS = 36;
-    const BATTERY_LABEL_Y = 32;
+    const BATTERY_LABEL_Y = 40; // spec 32 until 16 Dec 2026; lower and smaller, clear of the clock
+    // Battery icon: body with a 1 px outline and a 1 px gap around the fill, terminal nub on the right.
+    const BATTERY_ICON_WIDTH = 14;
+    const BATTERY_ICON_HEIGHT = 8;
+    const BATTERY_NUB_WIDTH = 2;
+    const BATTERY_NUB_HEIGHT = 4;
+    const BATTERY_FILL_MAX = 10; // BATTERY_ICON_WIDTH minus outline and gap on both sides
 
     // Time: date column, clock, sun column.
     const DATE_X = 45;
-    const DATE_WEEKDAY_Y = 58;
-    const DATE_DAY_Y = 80;
-    const DATE_MONTH_Y = 92;
+    const DATE_WEEKDAY_Y = 64;
+    const DATE_DAY_Y = 86;
+    const DATE_MONTH_Y = 98;
     const CLOCK_X = 130;
     const CLOCK_Y = 90;
-    const CUT_LINES = [57, 68, 79];
     const SUN_X = 215;
-    const SUN_TIME_Y = 80;
-    const SUN_LABEL_Y = 92;
+    const SUN_ICON_Y = 66;
+    const SUN_TIME_Y = 86;
+    const SUN_LABEL_Y = 98;
 
     // Outside: weather and altitude.
     const WEATHER_X = 74;
     const ALTITUDE_X = 140;
-    const OUTSIDE_Y = 113;
+    const OUTSIDE_Y = 118; // spec 113 until 16 Dec 2026; lower so the lowered sun label clears it
 
     // Body: time axis and vitals column.
-    const AXIS_BAR_Y = 202;
-    const AXIS_LABEL_Y = 213;
+    const AXIS_BAR_Y = 200; // spec 202: directly under the mountain so the 4 px bar clears the labels
+    const SMALL_DIGIT_HEIGHT = 11; // cap height of the digits11 font
+    const AXIS_BAR_HEIGHT = 4;
+    const AXIS_LABEL_Y = 216; // spec 213: hour labels in the 11 px digit font below the bar
     const VITALS_ICON_X = 202;
     const VITALS_VALUE_X = 221;
     const VITALS_Y = [143, 165, 186];
 
     // Activity: steps and calories.
-    const STEPS_X = 74;
-    const CALORIES_X = 140;
     const ACTIVITY_Y = 233;
 
     // Seconds since midnight (0–86400) to an x position on the chart, truncated to whole pixels.
@@ -86,34 +91,22 @@ module Layout {
         return [bucketCentreX(newest[0] as Number), bbToY(newest[1] as Number)];
     }
 
-    // Battery segment i as [start, end] in compass degrees (0 at the top, clockwise). The
-    // segments run from BATTERY_ARC_FROM_DEG over the top to BATTERY_ARC_TO_DEG with a gap of
-    // BATTERY_SEGMENT_GAP_DEG between neighbours.
-    const BATTERY_SEGMENT_GAP_DEG = 1.0;
-
-    function batterySegment(index as Number) as Array<Float> {
+    // Battery arc as [from, fillEnd, to] in compass degrees (0 at the top, clockwise): the arc runs
+    // from BATTERY_ARC_FROM_DEG over the top to BATTERY_ARC_TO_DEG; it is filled from its start
+    // to fillEnd. No value counts as empty.
+    function batteryArc(percent as Number?) as Array<Float> {
+        var p = percent == null ? 0 : (percent < 0 ? 0 : (percent > 100 ? 100 : percent));
         var span = (360 - BATTERY_ARC_FROM_DEG + BATTERY_ARC_TO_DEG).toFloat();
-        var pitch = (span + BATTERY_SEGMENT_GAP_DEG) / BATTERY_ARC_SEGMENTS;
-        var start = BATTERY_ARC_FROM_DEG + index * pitch;
-        return [wrapDegrees(start), wrapDegrees(start + pitch - BATTERY_SEGMENT_GAP_DEG)];
+        var from = BATTERY_ARC_FROM_DEG.toFloat();
+        return [from, wrapDegrees(from + span * p / 100.0), BATTERY_ARC_TO_DEG.toFloat()];
     }
 
     function wrapDegrees(deg as Float) as Float {
         return deg >= 360.0 ? deg - 360.0 : deg;
     }
 
-    // The clock digits span CLOCK_DIGIT_HEIGHT above the baseline. The minutes are drawn in four
-    // layers [yTop, yBottom, colour] that meet at the cut lines, lightest on top.
+    // The clock digits span CLOCK_DIGIT_HEIGHT above the baseline.
     const CLOCK_DIGIT_HEIGHT = 44;
-
-    function minuteLayers() as Array<Array> {
-        var edges = [CLOCK_Y - CLOCK_DIGIT_HEIGHT, CUT_LINES[0], CUT_LINES[1], CUT_LINES[2], CLOCK_Y];
-        var layers = [] as Array<Array>;
-        for (var i = 0; i < 4; i++) {
-            layers.add([edges[i], edges[i + 1], Palette.MINUTES[i]]);
-        }
-        return layers;
-    }
 
     // Upper edge of Body Battery band i (0 is the bottom band, 25 points each).
     function bandTop(index as Number) as Number {
@@ -139,5 +132,26 @@ module Layout {
     function altitudeX(weatherEnd as Number) as Number {
         var after = weatherEnd + ALTITUDE_GAP;
         return after > ALTITUDE_X ? after : ALTITUDE_X;
+    }
+
+    // Width of the fill inside the battery icon, rounded; no value counts as empty.
+    function batteryFillWidth(percent as Number?) as Number {
+        var p = percent == null ? 0 : (percent < 0 ? 0 : (percent > 100 ? 100 : percent));
+        return (p * BATTERY_FILL_MAX + 50) / 100;
+    }
+
+    // Steps and calories as a pair centred on the face: [steps icon, steps text, calories icon,
+    // calories text] x positions for the given text widths. Icons are 14 px, 5 px from their text;
+    // ACTIVITY_GAP separates the two groups.
+    const ACTIVITY_ICON = 14;
+    const ACTIVITY_ICON_GAP = 5;
+    const ACTIVITY_GAP = 14;
+
+    function activityPlaces(stepsWidth as Number, caloriesWidth as Number) as Array<Number> {
+        var group = ACTIVITY_ICON + ACTIVITY_ICON_GAP;
+        var total = group + stepsWidth + ACTIVITY_GAP + group + caloriesWidth;
+        var x = 130 - total / 2;
+        var caloriesX = x + group + stepsWidth + ACTIVITY_GAP;
+        return [x, x + group, caloriesX, caloriesX + group];
     }
 }

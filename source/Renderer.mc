@@ -9,8 +9,6 @@ import Toybox.WatchUi;
 class Renderer {
     private const CENTRE = 130;
     private const FONT_LABEL = Graphics.FONT_XTINY;
-    private const CLOCK_LEFT = 62;
-    private const CLOCK_RIGHT = 198;
     private const ICON = 14;
 
     private var _clock as Graphics.FontType;
@@ -35,26 +33,47 @@ class Renderer {
         drawActivity(dc, data);
     }
 
-    // Battery arc and label.
+    // Battery arc (filled and empty part) and label.
     function drawWatch(dc as Graphics.Dc, data as FaceData) as Void {
-        var lit = Rules.litSegments(data.batteryPercent);
-        var litColour = Palette.batteryLit(data.batteryPercent);
+        var arc = Layout.batteryArc(data.batteryPercent);
+        var from = toArcDegrees(arc[0]);
+        var fillEnd = toArcDegrees(arc[1]);
+        var to = toArcDegrees(arc[2]);
         dc.setPenWidth(Layout.BATTERY_ARC_WIDTH);
-        for (var i = 0; i < Layout.BATTERY_ARC_SEGMENTS; i++) {
-            var segment = Layout.batterySegment(i);
-            ink(dc, i < lit ? litColour : Palette.GREY_4);
-            dc.drawArc(CENTRE, CENTRE, Layout.BATTERY_ARC_RADIUS, Graphics.ARC_CLOCKWISE, toArcDegrees(segment[0]), toArcDegrees(segment[1]));
+        smoothing(dc, true);
+        if (fillEnd != to) {
+            ink(dc, Palette.GREY_4);
+            dc.drawArc(CENTRE, CENTRE, Layout.BATTERY_ARC_RADIUS, Graphics.ARC_CLOCKWISE, fillEnd, to);
         }
+        if (fillEnd != from) {
+            ink(dc, Palette.batteryLit(data.batteryPercent));
+            dc.drawArc(CENTRE, CENTRE, Layout.BATTERY_ARC_RADIUS, Graphics.ARC_CLOCKWISE, from, fillEnd);
+        }
+        smoothing(dc, false);
         dc.setPenWidth(1);
 
-        var label = Rules.dash(data.batteryPercent) + "%";
-        var width = ICON + 4 + dc.getTextWidthInPixels(label, _medium);
-        var x = CENTRE - width / 2;
-        icon(dc, x, Layout.BATTERY_LABEL_Y, Icons.glyph(Icons.ROLE_BATTERY), Palette.GREY_1);
-        text(dc, x + ICON + 4, Layout.BATTERY_LABEL_Y, _medium, label, Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
+        drawBatteryLabel(dc, data.batteryPercent);
     }
 
-    // Date, clock with layered minutes and cuts, next sun event.
+    // Battery icon (body, nub, fill by percent) and the percent in the small digits, centred.
+    private function drawBatteryLabel(dc as Graphics.Dc, percent as Number?) as Void {
+        var label = Rules.dash(percent) + "%";
+        var iconWidth = Layout.BATTERY_ICON_WIDTH + Layout.BATTERY_NUB_WIDTH;
+        var x = CENTRE - (iconWidth + 4 + dc.getTextWidthInPixels(label, _small)) / 2;
+        var baseline = Layout.BATTERY_LABEL_Y;
+        var top = baseline - Layout.SMALL_DIGIT_HEIGHT + (Layout.SMALL_DIGIT_HEIGHT - Layout.BATTERY_ICON_HEIGHT) / 2;
+        ink(dc, Palette.GREY_1);
+        dc.drawRectangle(x, top, Layout.BATTERY_ICON_WIDTH, Layout.BATTERY_ICON_HEIGHT);
+        dc.fillRectangle(x + Layout.BATTERY_ICON_WIDTH, top + (Layout.BATTERY_ICON_HEIGHT - Layout.BATTERY_NUB_HEIGHT) / 2, Layout.BATTERY_NUB_WIDTH, Layout.BATTERY_NUB_HEIGHT);
+        var fill = Layout.batteryFillWidth(percent);
+        if (fill > 0) {
+            ink(dc, Palette.batteryLit(percent));
+            dc.fillRectangle(x + 2, top + 2, fill, Layout.BATTERY_ICON_HEIGHT - 4);
+        }
+        text(dc, x + iconWidth + 4, baseline, _small, label, Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
+    }
+
+    // Date, clock, next sun event.
     function drawTime(dc as Graphics.Dc, data as FaceData) as Void {
         drawDate(dc, data);
         drawClock(dc, data);
@@ -87,12 +106,12 @@ class Renderer {
         var ys = Layout.VITALS_Y;
         var x = Layout.VITALS_ICON_X;
         var valueX = Layout.VITALS_VALUE_X;
-        icon(dc, x, ys[0] as Number, Icons.glyph(Icons.ROLE_BOLT), accent);
-        text(dc, valueX, ys[0] as Number, _medium, Rules.dash(data.bodyBattery), accent, Graphics.TEXT_JUSTIFY_LEFT);
+        var stateColour = Palette.bodyBatteryColour(data.bodyBattery);
+        icon(dc, x, ys[0] as Number, Icons.glyph(Icons.ROLE_BOLT), stateColour);
+        text(dc, valueX, ys[0] as Number, _medium, Rules.dash(data.bodyBattery), stateColour, Graphics.TEXT_JUSTIFY_LEFT);
         icon(dc, x, ys[1] as Number, Icons.glyph(Icons.ROLE_HEART), Palette.HEART);
         text(dc, valueX, ys[1] as Number, _medium, Rules.dash(data.heartRate), Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
-        var stressLevel = Rules.stressLevel(data.stress);
-        icon(dc, x, ys[2] as Number, Icons.glyph(Icons.ROLE_STRESS), stressLevel == null ? Palette.GREY_3 : Palette.stressColor(stressLevel));
+        icon(dc, x, ys[2] as Number, Icons.glyph(Icons.ROLE_STRESS), Palette.stressIconColour(data.stress));
         text(dc, valueX, ys[2] as Number, _medium, Rules.dash(data.stress), Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
@@ -100,10 +119,13 @@ class Renderer {
     function drawActivity(dc as Graphics.Dc, data as FaceData) as Void {
         var separator = Rules.thousandsSeparator(System.getDeviceSettings().systemLanguage);
         var y = Layout.ACTIVITY_Y;
-        icon(dc, Layout.STEPS_X, y, Icons.glyph(Icons.ROLE_STEPS), Palette.TERRACOTTA);
-        text(dc, Layout.STEPS_X + ICON + 5, y, _medium, Rules.formatThousands(data.steps, separator), Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
-        icon(dc, Layout.CALORIES_X, y, Icons.glyph(Icons.ROLE_CALORIES), Palette.TERRACOTTA);
-        text(dc, Layout.CALORIES_X + ICON + 5, y, _medium, Rules.formatThousands(data.calories, separator), Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
+        var steps = Rules.formatThousands(data.steps, separator);
+        var calories = Rules.formatThousands(data.calories, separator);
+        var xs = Layout.activityPlaces(dc.getTextWidthInPixels(steps, _medium), dc.getTextWidthInPixels(calories, _medium));
+        icon(dc, xs[0], y, Icons.glyph(Icons.ROLE_STEPS), Palette.TERRACOTTA);
+        text(dc, xs[1], y, _medium, steps, Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
+        icon(dc, xs[2], y, Icons.glyph(Icons.ROLE_CALORIES), Palette.TERRACOTTA);
+        text(dc, xs[3], y, _medium, calories, Palette.WHITE, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     private function drawDate(dc as Graphics.Dc, data as FaceData) as Void {
@@ -128,25 +150,15 @@ class Renderer {
         }
         var colonHalf = dc.getTextWidthInPixels(":", _clock) / 2 + 1;
         var x = Layout.CLOCK_X;
-        text(dc, x - colonHalf, Layout.CLOCK_Y, _clock, hours, Palette.WHITE, Graphics.TEXT_JUSTIFY_RIGHT);
-        var layers = Layout.minuteLayers();
-        for (var i = 0; i < layers.size(); i++) {
-            var layer = layers[i];
-            var top = layer[0] as Number;
-            dc.setClip(x - colonHalf, top, CLOCK_RIGHT - x + colonHalf + 1, (layer[1] as Number) - top);
-            text(dc, x, Layout.CLOCK_Y, _clock, ":", layer[2] as Number, Graphics.TEXT_JUSTIFY_CENTER);
-            text(dc, x + colonHalf, Layout.CLOCK_Y, _clock, minutes, layer[2] as Number, Graphics.TEXT_JUSTIFY_LEFT);
-        }
-        dc.clearClip();
-        ink(dc, Palette.BLACK);
-        for (var i = 0; i < Layout.CUT_LINES.size(); i++) {
-            dc.fillRectangle(CLOCK_LEFT, (Layout.CUT_LINES[i] as Number) - 1, CLOCK_RIGHT - CLOCK_LEFT, 2);
-        }
+        var colours = Palette.clockColours();
+        text(dc, x - colonHalf, Layout.CLOCK_Y, _clock, hours, colours[0], Graphics.TEXT_JUSTIFY_RIGHT);
+        text(dc, x, Layout.CLOCK_Y, _clock, ":", colours[1], Graphics.TEXT_JUSTIFY_CENTER);
+        text(dc, x + colonHalf, Layout.CLOCK_Y, _clock, minutes, colours[1], Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     private function drawSun(dc as Graphics.Dc, data as FaceData) as Void {
         var x = Layout.SUN_X;
-        var iconBaseline = Layout.SUN_TIME_Y - 20;
+        var iconBaseline = Layout.SUN_ICON_Y;
         var event = data.now == null ? null : Rules.nextSunEvent(data.now as Number, data.sunriseToday, data.sunsetToday, data.sunriseTomorrow);
         if (event == null) {
             icon(dc, x - ICON / 2, iconBaseline, Icons.glyph(Icons.ROLE_SUNRISE), Palette.GREY_3);
@@ -205,18 +217,29 @@ class Renderer {
 
     private function drawAxis(dc as Graphics.Dc, data as FaceData) as Void {
         var y = Layout.AXIS_BAR_Y;
-        ink(dc, Palette.GREY_4);
-        dc.fillRectangle(Layout.CHART_X0, y, Layout.CHART_X1 - Layout.CHART_X0, 3);
+        var height = Layout.AXIS_BAR_HEIGHT;
+        ink(dc, Palette.NIGHT);
+        dc.fillRectangle(Layout.CHART_X0, y, Layout.CHART_X1 - Layout.CHART_X0, height);
         if (data.midnight != null) {
             var bar = Layout.daylightBar(data.sunriseToday, data.sunsetToday, data.midnight as Number);
             if (bar != null) {
-                ink(dc, Palette.TERRACOTTA);
-                dc.fillRectangle(bar[0], y, bar[1] - bar[0], 3);
+                ink(dc, Palette.DAYLIGHT);
+                dc.fillRectangle(bar[0], y, bar[1] - bar[0], height);
             }
         }
         for (var hour = 6; hour <= 18; hour += 6) {
-            text(dc, Layout.timeToX(hour * 3600), Layout.AXIS_LABEL_Y, FONT_LABEL, hour.toString(), Palette.GREY_3, Graphics.TEXT_JUSTIFY_CENTER);
+            text(dc, Layout.timeToX(hour * 3600), Layout.AXIS_LABEL_Y, _small, hour.toString(), Palette.GREY_3, Graphics.TEXT_JUSTIFY_CENTER);
         }
+    }
+
+    // Switches anti-aliasing on or off where the drawing surface supports it (fēnix 7: API 3.2.0)
+    // and returns whether it is on now.
+    static function smoothing(dc as Object, on as Boolean) as Boolean {
+        if (dc has :setAntiAlias) {
+            (dc as Graphics.Dc).setAntiAlias(on);
+            return on;
+        }
+        return false;
     }
 
     // Compass degrees (0 at the top, clockwise) to drawArc degrees (0 at three o'clock,

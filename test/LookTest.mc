@@ -48,10 +48,10 @@ function paletteUsesDeviceColours(logger as Test.Logger) as Boolean {
     return true;
 }
 
-// #28-AC4 | Given the four minute shades and the four band shades of each Body Battery level | When neighbouring shades are mapped with Palette.device and compared | Then no two neighbours are the same colour
+// #28-AC4 | Given the four band shades of each Body Battery level (the minute shades were superseded by #49) | When neighbouring shades are mapped with Palette.device and compared | Then no two neighbours are the same colour
 (:test)
 function neighbouringShadesDiffer(logger as Test.Logger) as Boolean {
-    var sets = [Palette.MINUTES, Palette.BANDS_GREEN, Palette.BANDS_ORANGE, Palette.BANDS_RED];
+    var sets = [Palette.BANDS_GREEN, Palette.BANDS_ORANGE, Palette.BANDS_RED];
     for (var s = 0; s < sets.size(); s++) {
         var shades = sets[s] as Array<Number>;
         Test.assert(shades.size() == 4);

@@ -10,13 +10,18 @@ module Palette {
     const GREY_4 = 0x2C2C2C;
     const BLACK = 0x000000;
 
-    // Minute shades, top to bottom.
-    const MINUTES = [0x9FE1CB, 0x7DD5B8, 0x5DCAA5, 0x3FB48D];
+    // Minutes: one mint tone (the mock-up's #5DCAA5; four layered shades until 16 Dec 2026).
+    const MINUTE = 0x5DCAA5;
 
     const PILL = 0x22383C;
     const PILL_TEXT = 0x9FE1CB;
     const TERRACOTTA = 0xC97B4A;
     const HEART = 0xE24B4A;
+
+    // Time axis: daylight span and night. Daylight is a brighter terracotta than the icons, so it
+    // stands out from the grey night on the reflective display.
+    const DAYLIGHT = 0xFF5500;
+    const NIGHT = GREY_4;
 
     // State colours for stress.
     const BLUE = 0x3B8FD9;
@@ -70,23 +75,26 @@ module Palette {
         return RED;
     }
 
-    // Colour of the lit battery segments: red at or below the critical percent.
+    // Colour of the filled battery arc: red at or below the critical percent.
     function batteryLit(percent as Number?) as Number {
         return Rules.batteryCritical(percent) ? RED : GREY_1;
     }
 
     // The fēnix 7 shows 64 colours: each channel is 0x00, 0x55, 0xAA or 0xFF. device() maps a
-    // mock-up colour to one of them. Shades that must stay apart (minutes, bands) and hues that
-    // rounding would spoil are picked by hand; every other colour is rounded per channel.
+    // mock-up colour to one of them. The reflective display shows mixed tones (0x55, 0xAA) dull
+    // and light pastels almost white, so the shades that carry meaning are saturated and picked
+    // by hand; every other colour is rounded per channel. The spec lists the device colours.
     const DEVICE = {
-        0x9FE1CB => 0xAAFFAA, 0x7DD5B8 => 0x55FFAA, 0x5DCAA5 => 0x55AAAA, 0x3FB48D => 0x00AA55, // minutes
-        0x639922 => 0x55AA00, 0x3B6D11 => 0x00AA00, 0x27500A => 0x555500, 0x173404 => 0x005500, // green bands
-        0xD98A3A => 0xFFAA00, 0xA8642A => 0xFF5500, 0x74431C => 0xAA5500, 0x45270F => 0x555500, // orange bands
-        0xD9534F => 0xFF5555, 0xA33B37 => 0xAA5555, 0x6E2624 => 0xAA0000, 0x401614 => 0x550000, // red bands
-        0xC0DD97 => 0xAAFFAA, // green accent
+        0x5DCAA5 => 0x00FFAA, // minutes
+        0x639922 => 0xAAFF00, 0x3B6D11 => 0x00FF00, 0x27500A => 0x00AA00, 0x173404 => 0x005500, // green bands
+        0xD98A3A => 0xFFAA00, 0xA8642A => 0xFF5500, 0x74431C => 0xAA5500, 0x45270F => 0x550000, // orange bands
+        0xD9534F => 0xFF5555, 0xA33B37 => 0xFF0000, 0x6E2624 => 0xAA0000, 0x401614 => 0x550000, // red bands
+        0xC0DD97 => 0x00FF00, 0xF0B27A => 0xFFAA00, 0xF09A97 => 0xFF0000, // ridge and value per level
         0xC97B4A => 0xAA5500, // terracotta
-        0xE8C547 => 0xFFFF55, // stress yellow
-        0xE8873A => 0xFFAA00 // stress orange
+        0x3B8FD9 => 0x00AAFF, // stress blue
+        0xE8C547 => 0xFFFF00, // stress yellow
+        0xE8873A => 0xFFAA00, // stress orange
+        0xE24B4A => 0xFF0000 // stress red, heart, critical battery
     };
 
     function device(colour as Number) as Number {
@@ -104,12 +112,29 @@ module Palette {
 
     // Every colour of the palette.
     function all() as Array<Number> {
-        var colours = [WHITE, GREY_1, GREY_2, GREY_3, GREY_4, BLACK, PILL, PILL_TEXT, TERRACOTTA, HEART,
+        var colours = [WHITE, MINUTE, GREY_1, GREY_2, GREY_3, GREY_4, BLACK, PILL, PILL_TEXT, TERRACOTTA, HEART,
             BLUE, YELLOW, ORANGE, RED, ACCENT_GREEN, ACCENT_ORANGE, ACCENT_RED] as Array<Number>;
-        var sets = [MINUTES, BANDS_GREEN, BANDS_ORANGE, BANDS_RED];
+        var sets = [BANDS_GREEN, BANDS_ORANGE, BANDS_RED];
         for (var i = 0; i < sets.size(); i++) {
             colours.addAll(sets[i] as Array<Number>);
         }
         return colours;
+    }
+
+    // Device colour of the bolt and the Body Battery number: the level's accent, grey without a value.
+    function bodyBatteryColour(value as Number?) as Number {
+        var level = Rules.bodyBatteryLevel(value);
+        return device(level == null ? GREY_3 : bodyBatteryAccent(level));
+    }
+
+    // Device colour of the stress icon: the stress level's colour, grey without a value.
+    function stressIconColour(value as Number?) as Number {
+        var level = Rules.stressLevel(value);
+        return device(level == null ? GREY_3 : stressColor(level));
+    }
+
+    // Device colours of the clock: [hours, minutes and colon].
+    function clockColours() as Array<Number> {
+        return [device(WHITE), device(MINUTE)];
     }
 }

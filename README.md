@@ -14,7 +14,7 @@ From top to bottom:
 
 | Group    | Shows                                                                                                                                                                          |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Watch    | Battery as an arc of 36 segments and as percent                                                                                                                                |
+| Watch    | Battery as one smooth arc, filled by the percent, and as a battery icon with the percent                                                                                       |
 | Time     | Weekday, day and month; hours and minutes; the next sunrise or sunset with its time                                                                                            |
 | Outside  | Weather icon, temperature and today's low; altitude                                                                                                                            |
 | Body     | Today's Body Battery since midnight as a mountain in half-hour steps, a marker on the newest value, the daylight span on the time axis; current Body Battery, pulse and stress |
@@ -54,6 +54,7 @@ The demo app from `scripts/ciq.sh demo` is called "Selftopo Demo"; remove it und
 - Sunrise and sunset come from the watch's complications, because the face asks for no position permission; tomorrow's sunrise is today's plus 24 hours and can be off by a minute or two.
 - Pulse, stress and the history are read at most once a minute.
 - No settings, no tap actions, no seconds, no night variants of the weather icons.
+- Indoors with the backlight on, the reflective display makes every colour look bluish; the colours are chosen for daylight, where the display shows them as intended.
 - The simulator's Body Battery history runs into the future, so the mountain in the simulator shows a single step; use the demo states to see the drawing.
 
 ## Build and test the watch face

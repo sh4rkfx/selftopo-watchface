@@ -15,6 +15,74 @@ The Höhenprofil face, accepted on the wearer's fēnix 7 (#31).
 - `scripts/ciq.sh release` builds `bin/selftopo-release.prg`, the release build for the watch without debug-only code (#31).
 - README sections on what the face shows, levels and colours, installing on the watch, and known limits (#31).
 
+## [0.12.0] - 2026-12-16
+
+### Changed
+
+- Steps and calories are centred as a pair on x 130, placed from the widths of their numbers, instead of starting at the fixed x 74 and 140 (#53).
+
+## [0.11.0] - 2026-12-16
+
+### Changed
+
+- The battery arc is drawn with anti-aliasing, so its curve looks smooth instead of stepped; the fēnix 7 supports `Dc.setAntiAlias` (#51).
+
+## [0.10.0] - 2026-12-16
+
+### Changed
+
+- The clock has no cut lines any more: hours white, minutes and colon in one solid mint tone `#00FFAA` instead of four layered shades (#49).
+
+### Removed
+
+- `Layout.minuteLayers`, `Layout.CUT_LINES` and `Palette.MINUTES` with the test `#25-AC6`, superseded by #49.
+
+## [0.9.0] - 2026-12-16
+
+### Changed
+
+- The date (left) and the next sun event (right) sit 6 px lower: date on baselines y 64, 86 and 98, sun icon ending at y 66 and time and label on y 86 and 98. The weather and altitude row moves from y 113 to y 118 so the sun label stays clear of it (#47).
+
+## [0.8.0] - 2026-12-16
+
+### Changed
+
+- The battery label shows a battery icon drawn by the face (body with terminal nub, filled by the percent, red at 10 % or less) and the percent in the 11 px digits; it moves from baseline y 32 to y 40, clear of the clock (#45).
+
+## [0.7.0] - 2026-12-16
+
+### Changed
+
+- The watch battery is one continuous arc, filled from its left end over the top by the battery percent, the rest dark; it stays red at 10 % or less. It replaces the 36 segments (#43).
+
+### Removed
+
+- `Rules.litSegments` and `Layout.batterySegment` with their tests `#14-AC5`, `#14-AC6` and `#25-AC1`, superseded by #43.
+
+## [0.6.5] - 2026-12-16
+
+### Fixed
+
+- The daylight span on the time axis stands out: a brighter terracotta `#FF5500` against the grey night and 4 px instead of 3 px high; the bar sits directly under the mountain and the hour labels use the 11 px digit font below it (#41).
+
+## [0.6.4] - 2026-12-16
+
+### Fixed
+
+- The pulse is marked by a filled red heart, drawn by the font script; before it was Tabler's outline heart, which looked like a pink outline on the watch (#39).
+
+## [0.6.3] - 2026-12-16
+
+### Fixed
+
+- The bolt, the Body Battery number and the stress icon show their level colours on the watch; the stress colours are saturated (blue `#00AAFF`, yellow `#FFFF00`, orange `#FFAA00`, red `#FF0000`) instead of pastels that looked white (#37).
+
+## [0.6.2] - 2026-12-16
+
+### Fixed
+
+- The mountain bands of all three levels and the ridge line use saturated device colours that get darker from top to bottom; on the watch the green bands showed grey, teal and purple and the ridge looked white. The spec lists the device colours (#35).
+
 ## [0.6.1] - 2026-12-16
 
 ### Fixed

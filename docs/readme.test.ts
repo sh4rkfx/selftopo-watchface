@@ -46,7 +46,12 @@ acTest(
   },
   () => {
     const text = readFileSync(new URL("../README.md", import.meta.url), "utf8");
-    for (const heading of ["What the face shows", "Levels and colours", "Install on the watch", "Known limits"]) {
+    for (const heading of [
+      "What the face shows",
+      "Levels and colours",
+      "Install on the watch",
+      "Known limits",
+    ]) {
       expect(text).toMatch(new RegExp(`^## ${heading}$`, "m"));
     }
   },

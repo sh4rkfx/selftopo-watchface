@@ -6,6 +6,15 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Version 1.0.0 is the first build accepted on the watch.
 The project was created from [sh4rkfx/project-template](https://github.com/sh4rkfx/project-template) 1.0.0; its history is in that repository.
 
+## [1.0.0] - 2026-12-17
+
+The Höhenprofil face, accepted on the wearer's fēnix 7 (#31).
+
+### Added
+
+- `scripts/ciq.sh release` builds `bin/selftopo-release.prg`, the release build for the watch without debug-only code (#31).
+- README sections on what the face shows, levels and colours, installing on the watch, and known limits (#31).
+
 ## [0.6.1] - 2026-12-16
 
 ### Fixed
